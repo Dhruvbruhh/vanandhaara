@@ -1,0 +1,15 @@
+{
+  "name": "Vanandhaara",
+  "kind": "Coffee estate homestay",
+  "place": "Kutta, South Coorg",
+  "tagline": "A {rooms}-room villa on a coffee estate, 3 km from the Nagarahole safari point.",
+  "hosts": "Bopanna and Nirala",
+  "footer": "Vanandhaara takes direct reservations only. No payment is made on this site.",
+  "facts": [
+    "name",
+    "type",
+    "name-origin",
+    "hosts",
+    "direct-only"
+  ]
+}

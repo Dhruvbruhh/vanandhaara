@@ -1,0 +1,20 @@
+---
+import { getImage } from 'astro:assets'
+import Prints from '../Prints.tsx'
+import { photo, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'prints'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const photos = await Promise.all(s.photos.map(async (r) => { const p = await photo(r); return { alt: p.alt, src: (await getImage({ src: p.file, width: Math.min(p.file.width, 1100), format: 'webp', quality: 72 })).src } }))
+---
+<div class="wrap band prints">
+  <div class="stack-words"><H>{s.title}</H>{s.text.map((t) => <p class="lede">{t}</p>)}<p class="hint">{s.hint}</p></div>
+  <div class="pile"><Prints client:visible photos={photos} label={s.title!} /></div>
+</div>
+<style>
+  .prints { display: grid; grid-template-columns: 1fr 1.35fr; gap: var(--s4) var(--s5); align-items: center; overflow: clip; }
+  .stack-words > * + * { margin-top: var(--s2); }
+  .hint { color: var(--soft); }
+  .pile { width: min(100%, 44rem); aspect-ratio: 3 / 2; justify-self: center; margin-block: var(--s4); }
+  .pile :global(astro-island) { display: block; height: 100%; }
+  @media (max-width: 48rem) { .prints { grid-template-columns: minmax(0, 1fr); } .pile { width: 88%; margin-block: var(--s2) var(--s3); } }
+</style>

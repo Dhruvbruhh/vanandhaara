@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets'
+import { photo } from '../lib/content'
+interface Props { id: string; sizes: string; widths?: number[]; eager?: boolean; class?: string; alt?: string; name?: string }
+const { id, sizes, widths = [480, 800, 1200, 1600, 2200], eager = false, alt, name, ...rest } = Astro.props
+const p = await photo({ id })
+const fit = widths.filter((w) => w < p.file.width)
+---
+<Picture src={p.file} alt={alt ?? p.alt} formats={['avif', 'webp']} fallbackFormat="jpg" quality={70} widths={[...fit, Math.min(p.file.width, widths.at(-1)!)]} sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'}
+  style={`object-position:${p.focus}${name ? `;view-transition-name:${name}` : ''}`} class={rest.class} />

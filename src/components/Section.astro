@@ -1,0 +1,35 @@
+---
+import type { Section } from '../lib/content'
+import Ridge from './Ridge.astro'
+import Hero from './sections/Hero.astro'
+import Heading from './sections/Heading.astro'
+import PhotoBand from './sections/PhotoBand.astro'
+import Evening from './sections/Evening.astro'
+import Prints from './sections/Prints.astro'
+import Seasons from './sections/Seasons.astro'
+import Wall from './sections/Wall.astro'
+import Split from './sections/Split.astro'
+import RoomIndex from './sections/RoomIndex.astro'
+import RoomList from './sections/RoomList.astro'
+import Distances from './sections/Distances.astro'
+import Activities from './sections/Activities.astro'
+import Rates from './sections/Rates.astro'
+import Amenities from './sections/Amenities.astro'
+import Reviews from './sections/Reviews.astro'
+import Faqs from './sections/Faqs.astro'
+import Gallery from './sections/Gallery.astro'
+import Map from './sections/Map.astro'
+import Contact from './sections/Contact.astro'
+import EnquiryForm from './sections/EnquiryForm.astro'
+interface Props { section: Section; first: boolean }
+const { section, first } = Astro.props
+const parts = { hero: Hero, heading: Heading, photo: PhotoBand, evening: Evening, prints: Prints, seasons: Seasons, wall: Wall, split: Split, roomIndex: RoomIndex, roomList: RoomList, distances: Distances, activities: Activities, rates: Rates, amenities: Amenities, reviews: Reviews, faqs: Faqs, gallery: Gallery, map: Map, contact: Contact, enquiry: EnquiryForm }
+const Part = parts[section.type] as (props: { section: Section; level: 'h1' | 'h2' }) => unknown
+---
+<section data-theme={section.theme} data-type={section.type} id={section.anchor} class="section">
+  {section.ridge && !first && <Ridge />}
+  <Part section={section} level={first ? 'h1' : 'h2'} />
+</section>
+<style>
+  .section { position: relative; }
+</style>

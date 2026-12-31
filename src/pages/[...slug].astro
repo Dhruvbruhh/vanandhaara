@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'
+import Section from '../components/Section.astro'
+import { list } from '../lib/content'
+export async function getStaticPaths() {
+  return (await list('pages')).map((page) => ({ params: { slug: page.id === 'index' ? undefined : page.id }, props: { page } }))
+}
+const { page } = Astro.props
+---
+<Page title={page.title} description={page.description} image={page.image} theme={page.sections[0]!.theme} home={page.id === 'index'}>
+  {page.sections.map((section, i) => <Section section={section} first={i === 0} />)}
+</Page>

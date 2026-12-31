@@ -1,0 +1,22 @@
+---
+import Confirm from '../Confirm.astro'
+import { one, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'rates'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const [pricing, booking, nav] = await Promise.all([one('pricing'), one('booking'), one('navigation')])
+---
+<div class="wrap band grid">
+  <div class="stack side"><H>{s.title}</H><p>{booking.promise}</p><a class="button" href={nav.action.href}>{nav.action.label}</a></div>
+  <dl>{pricing.lines.map((l) => <div><dt>{l.label}</dt><dd>{l.value}<Confirm note={l.toConfirm} /></dd></div>)}</dl>
+</div>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: var(--s4) var(--s5); }
+  .side { align-self: start; position: sticky; top: 2rem; }
+  .button { margin-top: var(--s3) !important; }
+  dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding-block: .7rem .85rem; border-top: 1px solid var(--line); }
+  dl > div:first-child { border-top: 0; padding-top: 0; font: 400 var(--step-2)/1.15 var(--font); align-items: baseline; }
+  dt { color: var(--soft); } dl > div:first-child dt { color: inherit; }
+  dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+  dl > div:first-child dd { font-weight: 400; }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

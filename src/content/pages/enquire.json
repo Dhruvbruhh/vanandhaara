@@ -1,0 +1,16 @@
+{
+  "title": "Send an enquiry",
+  "description": "Ask Vanandhaara for a room: choose dates, guests and a room, then send the request by WhatsApp or email.",
+  "image": "sunset-room",
+  "sections": [
+    {
+      "type": "enquiry",
+      "theme": "morning",
+      "title": "Ask for your dates",
+      "text": [
+        "Fill this in, check the summary, then send it to the house by WhatsApp or email."
+      ],
+      "soldOutNote": "Struck through means the house lists that night as sold out."
+    }
+  ]
+}

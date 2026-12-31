@@ -1,0 +1,80 @@
+---
+import Photo from '../Photo.astro'
+import { one, photo, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'hero'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const [{ action }, { timeZone }] = await Promise.all([one('navigation'), one('booking')])
+const { front } = await photo(s.media)
+const sizes = 'max(100vw, 130vh)'
+---
+<div class="hero">
+  <Photo id={s.media.id} sizes={sizes} eager class="view" />
+  <div class="wrap words"><H>{s.title}</H></div>
+  {/* The same photo again, cut to what stands before the sky: the headline stands behind the trees and hills. */}
+  {front && <div class="front" aria-hidden="true" style={`--cut:url(${front.src})`}><Photo id={s.media.id} sizes={sizes} eager alt="" class="view" /></div>}
+  <div class="wrap foot">
+    {s.text.map((t) => <p>{t}</p>)}
+    {s.dateBar && (
+      <form action={action.href} class="dates" data-theme="morning" data-dates={timeZone}>
+        <label>Check-in <input type="date" name="in" /></label>
+        <label>Check-out <input type="date" name="out" /></label>
+        <label>Adults <input type="number" name="adults" min="1" value="2" inputmode="numeric" /></label>
+        <button class="button">Ask for these dates</button>
+      </form>
+    )}
+  </div>
+</div>
+<style>
+  /* --bar is the height of the header's bar, which lies over the photo. */
+  .hero { --at: 47% 40%; --bar: calc(clamp(9rem, 7.8rem + 5vw, 13rem) * .4005 + 1.6rem); position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: min(100svh, 68rem); margin-top: calc(-1 * var(--bar)); padding-top: var(--bar); overflow: clip; isolation: isolate; }
+  .hero > :global(picture), .front { position: absolute; inset: 0; z-index: -2; }
+  .front { z-index: 1; pointer-events: none; }
+  :global(header:has(~ main > section:first-child .hero)) { background: none; }
+  /* Both copies need the same crop, so the photo's own focus point does not count here. */
+  .hero :global(.view) { width: 100%; height: 100%; object-fit: cover; object-position: var(--at) !important; }
+  .front :global(.view) { mask: var(--cut) var(--at) / cover no-repeat; }
+  /* Evening colour over the sky for the headline, and over the floor for the booking bar. */
+  .hero::before, .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .hero::before { z-index: -1; background: linear-gradient(var(--bg) 3%, color-mix(in srgb, var(--bg) 66%, transparent) 22%, color-mix(in srgb, var(--bg) 52%, transparent) var(--dark, 41%), transparent var(--clear, 56%)); mask-image: linear-gradient(90deg, #000 60%, transparent 76%); }
+  .hero::after { z-index: 2; background: linear-gradient(color-mix(in srgb, var(--bg) 85%, transparent), transparent 17% 68%, var(--bg)); }
+  .words { width: 100%; padding: clamp(.5rem, 3svh, 2.5rem) var(--gutter) 0 max(var(--gutter), 13.8vw); }
+  .words :is(h1, h2) { font-size: min(6.3vw, 11.2svh); max-width: 9em; }
+  @media (max-aspect-ratio: 1) { .hero { --dark: 33%; --clear: 47%; } .hero::before { mask-image: none; } .words :is(h1, h2) { font-size: min(8.8vw, 8svh); } }
+  .foot { position: relative; z-index: 3; grid-row: 3; width: 100%; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding-bottom: calc(1.4rem + clamp(2.6rem, 7.6vw, 8rem)); }
+  .foot p { font-size: var(--step-1); max-width: 24ch; text-wrap: balance; }
+  .dates { display: flex; flex-wrap: wrap; align-items: end; gap: .9rem 1.4rem; padding: 1rem 1.2rem 1.15rem; border-radius: 4px; }
+  /* Opening the page is dusk falling, once: the last bright light goes and the headline comes up from behind the hills. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.view) { animation: dusk 3.2s cubic-bezier(.2, .7, .2, 1) both; }
+    @keyframes dusk { from { filter: brightness(1.5) saturate(1.25); } }
+    .words :is(h1, h2) { animation: up 1.7s .15s cubic-bezier(.16, .8, .24, 1) both; }
+    @keyframes up { from { translate: 0 42svh; } }
+    @supports (animation-timeline: scroll()) {
+      .words { animation: set linear both; animation-timeline: var(--none, scroll()); animation-range: 0 90vh; }
+      @keyframes set { to { transform: translateY(62vh); } }
+    }
+  }
+  label { display: grid; font-size: 1.05rem; color: var(--soft); }
+  input { min-height: 2.9rem; padding: .3rem .1rem; border: 0; border-bottom: 1.5px solid var(--fg); background: none; color: var(--fg); font-size: 1.2rem; border-radius: 0; }
+  input[type='number'] { width: 5rem; }
+  @media (max-width: 48rem) {
+    .hero { grid-template-rows: auto auto; min-height: 0; }
+    .hero > :global(picture), .front, .hero::before, .hero::after { inset: 0 0 auto; height: var(--scene); }
+    .hero { --scene: clamp(34rem, 88svh, 46rem); }
+    .words { height: calc(var(--scene) - var(--bar)); padding-inline: var(--gutter); }
+    .words :is(h1, h2) { font-size: min(11.6vw, 5.2svh); }
+    .hero::after { background: linear-gradient(color-mix(in srgb, var(--bg) 85%, transparent), transparent 17% 80%, var(--bg)); }
+    .foot { grid-row: 2; padding-top: 1rem; }
+    .foot p { max-width: none; }
+    .dates { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .dates input { width: 100%; min-width: 0; }
+  }
+</style>
+<script>
+  import { addDays, today } from '../../lib/enquiry'
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-dates]')) {
+    const from = form.elements.namedItem('in') as HTMLInputElement, to = form.elements.namedItem('out') as HTMLInputElement
+    from.min = today(form.dataset.dates!); to.min = addDays(from.min, 1)
+    from.addEventListener('change', () => { if (!from.value) return; to.min = addDays(from.value, 1); if (to.value && to.value < to.min) to.value = to.min })
+  }
+</script>

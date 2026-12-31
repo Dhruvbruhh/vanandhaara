@@ -1,0 +1,74 @@
+{
+  "title": "About the house",
+  "description": "Vanandhaara is an eco-sustainable villa and homestay hosted by {hosts} on a coffee estate in Kutta, South Coorg.",
+  "image": "house-courtyard",
+  "sections": [
+    {
+      "type": "heading",
+      "theme": "morning",
+      "title": "Named after the forest next door",
+      "text": [
+        "Vanandhaara takes its name from the Nagarahole forest, the wildlife in it and the coffee around the house."
+      ]
+    },
+    {
+      "type": "split",
+      "theme": "morning",
+      "title": "Your hosts are {hosts}",
+      "text": [
+        "Guests often mention them by name. They help plan safaris and drives, and ask what you like to eat.",
+        "They run the place as an eco-sustainable homestay."
+      ],
+      "media": "house-courtyard",
+      "side": "right"
+    },
+    {
+      "type": "split",
+      "theme": "night",
+      "title": "The dogs will meet you first",
+      "text": [
+        "Three dogs live at the house. The hosts call them the hearts of Vanandhaara.",
+        "If you are uneasy around dogs, tell the house before you come."
+      ],
+      "media": "dogs",
+      "side": "left"
+    },
+    {
+      "type": "prints",
+      "theme": "ochre",
+      "title": "Pictures the house has posted",
+      "text": [
+        "The hosts post these themselves: the estate, the pool, the road into the forest."
+      ],
+      "hint": "Drag a photo away, or tap it, to see the next one.",
+      "photos": [
+        "pool-tall",
+        "coffee-harvest",
+        "forest-road",
+        "pool-day",
+        "garden-chairs",
+        "sun-rays"
+      ]
+    },
+    {
+      "type": "amenities",
+      "theme": "day",
+      "ridge": true,
+      "title": "What is here"
+    },
+    {
+      "type": "reviews",
+      "theme": "morning",
+      "title": "What guests wrote"
+    },
+    {
+      "type": "faqs",
+      "theme": "morning",
+      "title": "House rules and habits",
+      "topics": [
+        "house",
+        "food"
+      ]
+    }
+  ]
+}

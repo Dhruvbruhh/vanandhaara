@@ -1,0 +1,35 @@
+---
+import { getImage } from 'astro:assets'
+import { contact as getContact, one, photo } from '../lib/content'
+const [nav, brand, contact] = await Promise.all([one('navigation'), one('brand'), getContact()])
+const view = await photo((await one('seo')).image)
+const fill = await getImage({ src: view.file, width: 1800, format: 'webp', quality: 72 })
+---
+<footer data-theme="night">
+  <div class="wrap grid">
+    <div class="stack">
+      <p>{brand.kind} in {brand.place}, {contact.address.region}</p>
+      <p class="soft">{brand.footer}</p>
+    </div>
+    <ul>{nav.footer.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    <ul>
+      <li><a href={`tel:${contact.phone}`}>{contact.phoneLabel}</a></li>
+      <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+      {contact.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+    </ul>
+  </div>
+  <div class="wordmark" role="img" aria-label={brand.name} style={`background-image:url(${fill.src})`}></div>
+</footer>
+<style>
+  footer { padding-block: var(--s5) var(--s4); overflow: clip; border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: var(--s4); grid-template-columns: 2fr 1fr 1.4fr; }
+  .soft { color: var(--soft); max-width: 24em; }
+  li a { display: inline-block; padding-block: .3rem; }
+  /* The logo's own lettering is a window onto the terrace view, and the view slides past as the page ends. */
+  .wordmark { margin: var(--s4) var(--gutter) 0; aspect-ratio: 1120 / 184; background-size: 100% auto; background-position: 50% 30%; mask: url('../assets/brand/lettering.svg') center / contain no-repeat; }
+  @supports (animation-timeline: view()) {
+    .wordmark { animation: pan linear both; animation-timeline: var(--none, view()); }
+    @keyframes pan { from { background-position: 50% 0%; } to { background-position: 50% 75%; } }
+  }
+  @media (max-width: 48rem) { .grid { grid-template-columns: 1fr; gap: var(--s3); } }
+</style>

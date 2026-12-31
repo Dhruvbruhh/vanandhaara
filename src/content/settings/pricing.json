@@ -1,0 +1,82 @@
+{
+  "currency": "INR",
+  "locale": "en-IN",
+  "fromRate": 6500,
+  "adultsInRate": 2,
+  "peakMonths": [
+    1,
+    4,
+    5,
+    10,
+    11,
+    12
+  ],
+  "lines": [
+    {
+      "label": "Room for two adults",
+      "value": "from {rate} a night",
+      "facts": [
+        "rate-from"
+      ]
+    },
+    {
+      "label": "Breakfast",
+      "value": "included",
+      "facts": [
+        "rate-includes-breakfast"
+      ]
+    },
+    {
+      "label": "Evening tea and a snack",
+      "value": "included",
+      "facts": [
+        "rate-includes-tea"
+      ],
+      "toConfirm": "The current site lists this as included in one place and leaves it out in another."
+    },
+    {
+      "label": "Lunch or dinner buffet",
+      "value": "₹600 vegetarian, ₹700 non-vegetarian, per person",
+      "facts": [
+        "meal-price"
+      ]
+    },
+    {
+      "label": "Third adult in the room",
+      "value": "extra charge, with a single bed",
+      "facts": [
+        "third-adult"
+      ],
+      "toConfirm": "Amount for a third adult."
+    },
+    {
+      "label": "Child aged 5 to 12",
+      "value": "half charge, with an extra bed",
+      "facts": [
+        "child-5-12"
+      ],
+      "toConfirm": "The current site says \"half\" in one place and \"nominal\" in another."
+    },
+    {
+      "label": "Child under 5",
+      "value": "free in the parents’ room",
+      "facts": [
+        "child-under-5"
+      ]
+    },
+    {
+      "label": "April, May and October to January",
+      "value": "higher rate, ask for a quote",
+      "facts": [
+        "rate-peak"
+      ]
+    },
+    {
+      "label": "All {rooms} rooms together",
+      "value": "group price, ask for a quote",
+      "facts": [
+        "whole-villa"
+      ]
+    }
+  ]
+}

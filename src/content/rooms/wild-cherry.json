@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "name": "Wild cherry",
+  "line": "An orange wall and doors to the balcony",
+  "text": [
+    "A strip of orange wall marks this one out. The bed faces glass doors, with the balcony and the trees behind them.",
+    "A side window brings in light from the garden."
+  ],
+  "photos": [
+    "wild-cherry-room"
+  ],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ]
+}

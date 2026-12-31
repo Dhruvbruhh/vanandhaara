@@ -1,0 +1,47 @@
+---
+import Photo from '../Photo.astro'
+import Confirm from '../Confirm.astro'
+import { rooms as getRooms, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'roomIndex'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const rooms = await getRooms()
+---
+<div class="wrap band">
+  <div class="top"><H>{s.title}</H><div>{s.text.map((t) => <p class="lede">{t}</p>)}</div></div>
+  <ul data-rooms>
+    {rooms.map((r, i) => (
+      <li class:list={{ on: i === 0 }}>
+        {r.photos[0]
+          ? <a href={`/stay/${r.id}`}><span class="name">{r.name}</span><span class="line">{r.line}</span></a>
+          : <div class="plain"><span class="name">{r.name}</span><Confirm note={r.toConfirm} /></div>}
+        {r.photos[0] && <div class="shot"><Photo id={r.photos[0].id} sizes="(max-width: 60rem) 92vw, 54vw" alt="" /></div>}
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s3) var(--s4); align-items: end; margin-bottom: var(--s4); }
+  ul { position: relative; display: grid; align-content: space-between; min-height: clamp(30rem, 37vw, 44rem); width: 100%; }
+  li { width: 42%; border-top: 1px solid var(--line); flex: 1; }
+  li a, .plain { display: block; padding: .7rem 0 1rem; text-decoration: none; }
+  .name { display: block; font: 400 var(--step-3)/1 var(--font); letter-spacing: -.018em; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .line { display: block; margin-top: .35rem; color: var(--soft); }
+  .plain .name { color: var(--soft); }
+  .shot { position: absolute; inset: 0 0 0 46%; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .shot :global(picture), .shot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .on .shot { opacity: 1; }
+  .on .name { transform: translateX(.35em); }
+  @media (max-width: 60rem) {
+    .top { grid-template-columns: 1fr; }
+    ul { min-height: 0; gap: var(--s3); }
+    li { width: 100%; border: 0; display: flex; flex-direction: column; }
+    .shot { position: static; order: -1; opacity: 1; aspect-ratio: 3 / 2; }
+    .on .name { transform: none; }
+  }
+</style>
+<script>
+  for (const list of document.querySelectorAll('[data-rooms]')) {
+    const items = [...list.children]
+    for (const item of items) if (item.querySelector('.shot')) for (const type of ['pointerenter', 'focusin']) item.addEventListener(type, () => items.forEach((i) => i.classList.toggle('on', i === item)))
+  }
+</script>

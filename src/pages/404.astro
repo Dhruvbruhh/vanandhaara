@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro'
+import { one } from '../lib/content'
+const nav = await one('navigation')
+---
+<Page title="Page not found" description="This page does not exist." theme="night">
+  <section data-theme="night" class="band"><div class="wrap stack">
+    <h1>This path ends in the trees</h1>
+    <p class="lede">The page you asked for is not here. Try one of these.</p>
+    <ul class="ways">{nav.main.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </div></section>
+</Page>
+<style>
+  .ways a { display: inline-block; padding-block: .6rem; }
+</style>

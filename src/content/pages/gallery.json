@@ -1,0 +1,17 @@
+{
+  "title": "Gallery",
+  "description": "Photos of the rooms, balconies, pool, house and estate at Vanandhaara in Kutta, South Coorg.",
+  "image": "pool-sunset",
+  "sections": [
+    {
+      "type": "wall",
+      "theme": "night",
+      "title": "The house, room by room and hour by hour"
+    },
+    {
+      "type": "gallery",
+      "theme": "morning",
+      "ridge": true
+    }
+  ]
+}

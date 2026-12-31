@@ -1,0 +1,14 @@
+---
+import type { SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'heading'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+---
+<div class="wrap head">
+  <H>{s.title}</H>
+  {s.text.map((t) => <p class="lede">{t}</p>)}
+</div>
+<style>
+  .head { padding-block: clamp(2.5rem, 7vw, 6.5rem) var(--s4); }
+  .head > :first-child { max-width: 12em; }
+  .lede { margin-top: var(--s3); max-width: 30em; }
+</style>

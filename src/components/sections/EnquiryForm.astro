@@ -1,0 +1,164 @@
+---
+import Calendar from '../Calendar.tsx'
+import { contact as getContact, one, rooms as getRooms, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'enquiry'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const [c, booking, pricing, brand, rooms] = await Promise.all([getContact(), one('booking'), one('pricing'), one('brand'), getRooms()])
+const villa = 'The whole villa'
+const config = { rules: booking, rate: pricing, house: brand.name, whatsapp: c.whatsapp, email: c.email, villa }
+---
+<div class="wrap enquiry" data-enquiry={JSON.stringify(config)}>
+  <div class="intro stack">
+    <H>{s.title}</H>
+    {s.text.map((t) => <p class="lede">{t}</p>)}
+    <p class="promise">{booking.promise}</p>
+    <noscript><p>This form needs JavaScript. You can also call {c.phoneLabel} or write to {c.email}.</p></noscript>
+  </div>
+
+  <form novalidate data-form>
+    <fieldset>
+      <legend>Your stay</legend>
+      <div class="row"><label for="checkIn">Check-in</label><input type="date" id="checkIn" name="checkIn" required /></div>
+      <div class="row"><label for="checkOut">Check-out</label><input type="date" id="checkOut" name="checkOut" required /></div>
+      <div class="dates"><Calendar client:only="react" from="checkIn" to="checkOut" timeZone={booking.timeZone} soldOut={booking.soldOut} maxNights={booking.maxNights} soldOutNote={s.soldOutNote} /></div>
+      <p class="aside" data-sold></p>
+      <div class="row small"><label for="adults">Adults</label><input type="number" id="adults" name="adults" min="1" max={booking.maxGuests} value="2" inputmode="numeric" required /></div>
+      <div class="row small"><label for="children">Children under {booking.childUnder}</label><input type="number" id="children" name="children" min="0" max={booking.maxGuests} value="0" inputmode="numeric" /></div>
+      <div class="row small"><label for="rooms">Rooms</label><input type="number" id="rooms" name="rooms" min="1" max={booking.rooms} value="1" inputmode="numeric" required /></div>
+      <div class="row"><label for="room">Room you would like</label>
+        <select id="room" name="room"><option value="">No preference</option>{rooms.filter((r) => !r.toConfirm).map((r) => <option>{r.name}</option>)}<option>{villa}</option></select></div>
+      <p class="aside" data-cost aria-live="polite"></p>
+    </fieldset>
+    <fieldset>
+      <legend>About you</legend>
+      <div class="row"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required /></div>
+      <div class="row"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required /></div>
+      <div class="row wide"><label for="email">Email (optional)</label><input type="email" id="email" name="email" autocomplete="email" /></div>
+      <div class="row wide"><label for="message">Anything the house should know? (optional)</label><textarea id="message" name="message" rows="4" maxlength="1000"></textarea></div>
+    </fieldset>
+    <button class="button">Check my enquiry</button>
+    <p class="aside">Nothing leaves this page until you send it yourself in the next step.</p>
+  </form>
+
+  <div class="review" data-review hidden>
+    <h2 tabindex="-1">Read it once, then send</h2>
+    <p class="warn" data-clash hidden></p>
+    <dl></dl>
+    <p data-estimate></p>
+    <div class="send">
+      <a class="button" data-whatsapp target="_blank" rel="noopener">Send by WhatsApp</a>
+      <a class="button quiet" data-email>Send by email</a>
+      <button class="button quiet" data-copy>Copy the text</button>
+    </div>
+    <p data-status role="status"></p>
+    <p><button class="back" data-back>Change something</button></p>
+  </div>
+</div>
+<style>
+  .enquiry { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s4) var(--s5); padding-block: clamp(2rem, 5vw, 5rem) var(--s6); align-items: start; }
+  .enquiry h1 { font-size: var(--step-3); }
+  .promise { border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s3) !important; }
+  fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem; margin-bottom: var(--s4); }
+  legend { font: 400 var(--step-2)/1.1 var(--font); margin-bottom: 1.1rem; }
+  .row { grid-column: span 3; display: grid; align-content: start; gap: .3rem; } .small { grid-column: span 2; } .wide { grid-column: 1 / -1; }
+  .dates { grid-column: 1 / -1; min-height: 23.5rem; }
+  fieldset .aside { grid-column: 1 / -1; }
+  input, select, textarea { width: 100%; min-height: 3.1rem; padding: .5rem .8rem .6rem; border: 1.5px solid #6d7f7c; border-radius: 3px; background: #fff; color: var(--ink); }
+  .row :global([aria-invalid='true']) { border-color: var(--oxide); box-shadow: 0 0 0 1px var(--oxide); }
+  .row :global(.error) { color: #8c2a17; font-weight: 600; line-height: 1.35; }
+  .aside { color: var(--soft); } .aside:empty { display: none; }
+  form > .aside { margin-top: .8rem; }
+  .review h2 { outline: none; margin-bottom: var(--s3); }
+  .review dl { margin-bottom: var(--s3); }
+  .review dl :global(div) { display: grid; grid-template-columns: minmax(7rem, 1fr) 2.4fr; gap: 1rem; padding-block: .5rem .65rem; border-top: 1px solid var(--line); }
+  .review :global(dt) { color: var(--soft); } .review :global(dd) { font-weight: 600; white-space: pre-wrap; }
+  .warn { background: #fff; border: 1.5px solid var(--oxide); padding: .7rem 1rem .9rem; margin-bottom: var(--s3); max-width: none; }
+  .send { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: var(--s3) var(--s2); }
+  .back { background: none; border: 0; padding: .5rem 0; text-decoration: underline; }
+  @media (max-width: 60rem) { .enquiry { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) { .row:not(.small) { grid-column: 1 / -1; } .small label { min-height: 2.9em; align-content: end; display: grid; } }
+</style>
+<script>
+  import { addDays, check, clashes, mailUrl, messageText, showDate, startingCost, summary, today, whatsappUrl, type Enquiry, type Rate, type Rules } from '../../lib/enquiry'
+  import { money } from '../../lib/money'
+
+  const root = document.querySelector<HTMLElement>('[data-enquiry]')
+  if (root) {
+    const cfg = JSON.parse(root.dataset.enquiry!) as { rules: Rules; rate: Rate & { currency: string; locale: string }; house: string; whatsapp: string; email: string; villa: string }
+    const get = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!
+    const form = get<HTMLFormElement>('[data-form]'), review = get('[data-review]'), status = get('[data-status]')
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement
+    const now = today(cfg.rules.timeZone)
+
+    const read = (): Enquiry => {
+      const d = new FormData(form), text = (k: string) => String(d.get(k) ?? ''), num = (k: string) => text(k).trim() === '' ? NaN : Number(text(k))
+      return { checkIn: text('checkIn'), checkOut: text('checkOut'), adults: num('adults'), children: text('children').trim() ? num('children') : 0, rooms: num('rooms'), room: text('room'), name: text('name'), phone: text('phone'), email: text('email'), message: text('message') }
+    }
+    const cost = (e: Enquiry) => {
+      if (!e.checkIn || !e.checkOut || e.checkOut <= e.checkIn || !(e.rooms > 0)) return ''
+      if (e.room === cfg.villa) return 'The house quotes a group price for the whole villa.'
+      const sum = startingCost(e, cfg.rate)
+      return sum === null ? 'Some of these nights are in a busy month, when rates are higher. The house will quote a price.' : `Rooms from ${money(sum, cfg.rate)} for this stay, before extra guests and meals. The house confirms the price.`
+    }
+    const mark = (name: string, message = '') => {
+      const input = field(name), id = `${name}-error`
+      document.getElementById(id)?.remove()
+      input.toggleAttribute('aria-invalid', false)
+      input.removeAttribute('aria-describedby')
+      if (!message) return
+      input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id)
+      input.after(Object.assign(document.createElement('span'), { id, className: 'error', textContent: message }))
+    }
+    const refresh = () => {
+      const from = field('checkIn'), to = field('checkOut')
+      from.min = now; to.min = addDays(from.value || now, 1)
+      get('[data-cost]').textContent = cost(read())
+    }
+
+    const sold = cfg.rules.soldOut.filter((s) => s.to >= now).map((s) => `${showDate(s.from)} to ${showDate(s.to)}`)
+    get('[data-sold]').textContent = sold.length ? `Sold out: ${sold.join('; ')}.` : ''
+
+    const asked = new URLSearchParams(location.search)
+    for (const [key, name] of [['in', 'checkIn'], ['out', 'checkOut'], ['adults', 'adults'], ['room', 'room']] as const) if (asked.get(key)) field(name).value = asked.get(key)!
+    if (asked.has('villa')) { field('room').value = cfg.villa; field('rooms').value = String(cfg.rules.rooms) }
+    refresh()
+    form.dispatchEvent(new Event('dates'))
+
+    form.addEventListener('input', (event) => {
+      const name = (event.target as HTMLInputElement).name
+      if (name === 'room' && field('room').value === cfg.villa) { field('rooms').value = String(cfg.rules.rooms); mark('rooms') }
+      mark(name); refresh()
+    })
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const e = read(), errors = check(e, cfg.rules, now)
+      for (const name of Object.keys(e)) mark(name, errors[name as keyof Enquiry])
+      const first = Object.keys(e).find((k) => errors[k as keyof Enquiry])
+      if (first) return field(first).focus()
+
+      const text = messageText(e, cfg.house), hit = clashes(e, cfg.rules)
+      review.querySelector('dl')!.replaceChildren(...summary(e).map(([k, v]) => {
+        const row = document.createElement('div')
+        row.append(Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v }))
+        return row
+      }))
+      const clash = get('[data-clash]')
+      clash.hidden = !hit.length
+      clash.textContent = hit.length ? `The house lists ${hit.map((s) => `${showDate(s.from)} to ${showDate(s.to)}`).join(' and ')} as sold out. You can still ask, but other dates have a better chance.` : ''
+      get('[data-estimate]').textContent = cost(e)
+      get<HTMLAnchorElement>('[data-whatsapp]').href = whatsappUrl(cfg.whatsapp, text)
+      get<HTMLAnchorElement>('[data-email]').href = mailUrl(cfg.email, `Enquiry: ${showDate(e.checkIn)} to ${showDate(e.checkOut)}`, text)
+      review.dataset.text = text; status.textContent = ''
+      form.hidden = true; review.hidden = false
+      review.querySelector('h2')!.focus()
+      review.scrollIntoView({ block: 'start' })
+    })
+    get('[data-back]').addEventListener('click', () => { review.hidden = true; form.hidden = false; field('checkIn').focus() })
+    // The page cannot know whether a message was sent, so it never says so.
+    get('[data-whatsapp]').addEventListener('click', () => { status.textContent = 'WhatsApp opens with your enquiry written out. It reaches the house only when you press send there.' })
+    get('[data-email]').addEventListener('click', () => { status.textContent = `Your email app opens with the enquiry written out. If nothing opens, copy the text and send it to ${cfg.email}.` })
+    get('[data-copy]').addEventListener('click', () => navigator.clipboard.writeText(review.dataset.text!).then(
+      () => { status.textContent = `Copied. Send it to ${cfg.email} or by WhatsApp.` },
+      () => { status.textContent = 'Your browser blocked copying. Use WhatsApp or email instead.' }))
+  }
+</script>

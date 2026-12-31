@@ -1,0 +1,141 @@
+[
+  {
+    "id": "safari",
+    "order": 1,
+    "name": "Nagarahole safari point",
+    "place": "nearby",
+    "minutes": 5,
+    "km": 3,
+    "text": "Jeep, canter or bus safaris into the tiger reserve. Book jeep and canter seats online. If online booking is closed, the house can help you book offline.",
+    "facts": [
+      "safari-point",
+      "safari-price"
+    ]
+  },
+  {
+    "id": "irpu",
+    "order": 2,
+    "name": "Irpu Falls",
+    "place": "nearby",
+    "minutes": 15,
+    "km": 10,
+    "facts": [
+      "irpu"
+    ]
+  },
+  {
+    "id": "tholpetty",
+    "order": 3,
+    "name": "Tholpetty wildlife sanctuary",
+    "place": "nearby",
+    "minutes": 15,
+    "text": "Across the border in Kerala, with its own safari point.",
+    "facts": [
+      "tholpetty"
+    ]
+  },
+  {
+    "id": "trek",
+    "order": 4,
+    "name": "Start of the trekking trail",
+    "place": "nearby",
+    "minutes": 15,
+    "text": "Treks are run by others. The house can arrange one.",
+    "facts": [
+      "trekking"
+    ]
+  },
+  {
+    "id": "rafting",
+    "order": 5,
+    "name": "White-water rafting",
+    "place": "nearby",
+    "minutes": 20,
+    "km": 20,
+    "seasonal": true,
+    "facts": [
+      "rafting"
+    ]
+  },
+  {
+    "id": "temples",
+    "order": 6,
+    "name": "Thirunelli and Mrithyunjaya temples",
+    "place": "nearby",
+    "minutes": 30,
+    "facts": [
+      "temples"
+    ]
+  },
+  {
+    "id": "dubare",
+    "order": 7,
+    "name": "Dubare elephant camp",
+    "place": "nearby",
+    "text": "Further north in Coorg. Allow a good part of the day.",
+    "facts": [
+      "dubare",
+      "north-south"
+    ],
+    "toConfirm": "Driving time from the house."
+  },
+  {
+    "id": "swim",
+    "order": 8,
+    "name": "Swim",
+    "place": "house",
+    "text": "The infinity pool, by day or lit up after dark.",
+    "facts": [
+      "pool"
+    ]
+  },
+  {
+    "id": "estate",
+    "order": 9,
+    "name": "Walk the coffee estate",
+    "place": "house",
+    "text": "See how coffee and pepper grow. In season you can help pick.",
+    "facts": [
+      "activities-house"
+    ]
+  },
+  {
+    "id": "birds",
+    "order": 10,
+    "name": "Watch birds",
+    "place": "house",
+    "text": "Guests mention the birding in their reviews.",
+    "facts": [
+      "activities-house"
+    ]
+  },
+  {
+    "id": "games",
+    "order": 11,
+    "name": "Badminton and short cricket",
+    "place": "house",
+    "text": "There is open ground for children to run about.",
+    "facts": [
+      "activities-house"
+    ]
+  },
+  {
+    "id": "indoors",
+    "order": 12,
+    "name": "Carrom and board games",
+    "place": "house",
+    "text": "For the rain, or the hour before dinner.",
+    "facts": [
+      "activities-house"
+    ]
+  },
+  {
+    "id": "fish",
+    "order": 13,
+    "name": "Feed the fish",
+    "place": "house",
+    "facts": [
+      "activities-house"
+    ]
+  }
+]

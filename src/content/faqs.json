@@ -1,0 +1,96 @@
+[
+  {
+    "id": "food",
+    "order": 1,
+    "topic": "food",
+    "question": "What food is served?",
+    "answer": "The in-house chef serves breakfast, lunch, evening tea with a snack, and dinner. There are vegetarian and non-vegetarian dishes.",
+    "facts": [
+      "food"
+    ]
+  },
+  {
+    "id": "alcohol",
+    "order": 2,
+    "topic": "house",
+    "question": "Can we bring our own alcohol?",
+    "answer": "Yes. Please respect the other guests: no loud music, shouting or misbehaviour.",
+    "facts": [
+      "alcohol"
+    ]
+  },
+  {
+    "id": "children",
+    "order": 3,
+    "topic": "rooms",
+    "question": "Do children pay?",
+    "answer": "Children under 5 stay free in their parents’ room. From 5 to 12 they are charged half, and get an extra bed.",
+    "facts": [
+      "child-under-5",
+      "child-5-12"
+    ]
+  },
+  {
+    "id": "adults",
+    "order": 4,
+    "topic": "rooms",
+    "question": "How many adults can share a room?",
+    "answer": "Three at most. The third adult pays extra and gets a single bed.",
+    "facts": [
+      "third-adult",
+      "room-occupancy"
+    ]
+  },
+  {
+    "id": "villa",
+    "order": 5,
+    "topic": "rooms",
+    "question": "Can we take the whole villa?",
+    "answer": "Yes. All {rooms} rooms together sleep up to {guests} guests, and you have the villa and its pool to yourselves.",
+    "facts": [
+      "house-capacity",
+      "whole-villa"
+    ]
+  },
+  {
+    "id": "safari",
+    "order": 6,
+    "topic": "nearby",
+    "question": "How do we book a safari?",
+    "answer": "Book a jeep or canter online if you can. The current site lists ₹2,242 a person online, ₹2,400 when the house books offline, and ₹450 for the forest department bus. These charges are set by others and can change.",
+    "facts": [
+      "safari-price"
+    ],
+    "toConfirm": "Current safari charges."
+  },
+  {
+    "id": "pay",
+    "order": 7,
+    "topic": "booking",
+    "question": "Can we pay online?",
+    "answer": "No. The house takes direct reservations only. Send an enquiry or call, and they will tell you how to confirm.",
+    "facts": [
+      "direct-only"
+    ]
+  },
+  {
+    "id": "nights",
+    "order": 8,
+    "topic": "nearby",
+    "question": "How many nights should we stay?",
+    "answer": "The hosts suggest 2 to 3 nights if you want to see several parts of Coorg. Driving from the north of the district to the south can take 2 hours or more.",
+    "facts": [
+      "north-south"
+    ]
+  },
+  {
+    "id": "plastic",
+    "order": 9,
+    "topic": "house",
+    "question": "Is there anything we should leave at home?",
+    "answer": "Plastic, as far as you can. The hosts ask guests in Coorg not to bring it or leave litter behind.",
+    "facts": [
+      "plastic"
+    ]
+  }
+]

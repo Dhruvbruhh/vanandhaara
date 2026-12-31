@@ -1,0 +1,37 @@
+---
+import Confirm from '../Confirm.astro'
+import Photo from '../Photo.astro'
+import { contact as getContact, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'map'> }
+const { section: s } = Astro.props
+const c = await getContact()
+const q = encodeURIComponent(c.mapQuery)
+---
+<div class="wrap map">
+  <div class="stack">
+    <p class="lede">{c.address.locality}, {c.address.region}, {c.address.country}</p>
+    <Confirm note={c.toConfirm} />
+    <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener">Get directions</a></p>
+    <p>Stuck on the way? Call <a href={`tel:${c.phone}`}>{c.phoneLabel}</a>.</p>
+  </div>
+  <div class="frame" data-map={`https://maps.google.com/maps?q=${q}&t=m&z=11&output=embed`}>
+    <Photo id={s.media.id} sizes="(max-width: 48rem) 92vw, 60vw" />
+    <button class="button">Show the map</button>
+  </div>
+</div>
+<style>
+  .map { display: grid; grid-template-columns: 1fr 1.8fr; gap: var(--s4); padding-bottom: var(--s6); }
+  .stack .button { margin-block: var(--s2); }
+  .frame { position: relative; aspect-ratio: 16 / 9; }
+  .frame :global(img), .frame :global(iframe) { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .frame :global(picture) { height: 100%; display: block; }
+  .frame .button { position: absolute; left: 1.2rem; bottom: 1.2rem; }
+  @media (max-width: 48rem) { .map { grid-template-columns: 1fr; } .frame { aspect-ratio: 4 / 3; } }
+</style>
+<script>
+  // Google is contacted only when the visitor asks for the map.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-map]')) box.querySelector('button')!.addEventListener('click', () => {
+    const map = Object.assign(document.createElement('iframe'), { src: box.dataset.map!, title: 'Map of the area around the house' })
+    box.replaceChildren(map)
+  })
+</script>

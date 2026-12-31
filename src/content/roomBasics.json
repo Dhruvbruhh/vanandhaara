@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bath",
+    "order": 1,
+    "text": "Private bathroom",
+    "facts": [
+      "rooms-count"
+    ]
+  },
+  {
+    "id": "balcony",
+    "order": 2,
+    "text": "Private balcony",
+    "facts": [
+      "rooms-count"
+    ]
+  },
+  {
+    "id": "people",
+    "order": 3,
+    "text": "Up to 3 adults and 1 child, or 2 adults and 2 children under {childUnder}, with extra beds",
+    "facts": [
+      "room-occupancy"
+    ]
+  },
+  {
+    "id": "linen",
+    "order": 4,
+    "text": "Clean linen, towels, blankets and new soap for every guest",
+    "facts": [
+      "room-linen"
+    ]
+  },
+  {
+    "id": "breakfast",
+    "order": 5,
+    "text": "Breakfast included",
+    "facts": [
+      "rate-includes-breakfast"
+    ]
+  }
+]

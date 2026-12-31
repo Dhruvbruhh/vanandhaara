@@ -1,0 +1,42 @@
+---
+import Photo from '../Photo.astro'
+import Confirm from '../Confirm.astro'
+import { list, rooms as getRooms, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'roomList'> }
+const [rooms, basics] = await Promise.all([getRooms(), list('roomBasics')])
+---
+<div class="wrap">
+  <div class="basics"><h2>In every room</h2><ul>{basics.map((b) => <li>{b.text}</li>)}</ul></div>
+  {rooms.map((r) => (
+    <article class:list={{ empty: !r.photos.length }}>
+      {r.photos[0] && <a class="main" href={`/stay/${r.id}`} tabindex="-1" aria-hidden="true"><Photo id={r.photos[0].id} sizes="(max-width: 48rem) 92vw, 60vw" name={`room-${r.id}`} /></a>}
+      {r.photos[1] && <div class="second"><Photo id={r.photos[1].id} sizes="(max-width: 48rem) 45vw, 26vw" /></div>}
+      <div class="words stack">
+        <h2>{r.name}</h2>
+        <p>{r.line}{r.photos.length ? '.' : ''}</p>
+        <Confirm note={r.toConfirm} />
+        {r.photos.length > 0 && <p><a href={`/stay/${r.id}`}>See the {r.name} room</a></p>}
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .basics { display: grid; grid-template-columns: 1fr 2.2fr; gap: var(--s3); padding-block: var(--s3) var(--s5); }
+  .basics h2 { font-size: var(--step-2); }
+  .basics ul { columns: 2; column-gap: var(--s4); }
+  .basics li { break-inside: avoid; padding-bottom: .6rem; }
+  article { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); margin-bottom: var(--s5); align-items: end; }
+  .main { grid-area: 1 / 1 / 3 / 9; }
+  .second { grid-area: 1 / 9 / 2 / 13; align-self: start; }
+  .words { grid-area: 2 / 9 / 3 / 13; padding-top: var(--s3); }
+  article:nth-of-type(even) .main { grid-column: 5 / 13; }
+  article:nth-of-type(even) .second { grid-column: 1 / 5; }
+  article:nth-of-type(even) .words { grid-column: 1 / 5; }
+  article :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .empty { display: block; border-top: 1px solid var(--line); padding-top: var(--s3); }
+  @media (max-width: 48rem) {
+    .basics { grid-template-columns: 1fr; } .basics ul { columns: 1; }
+    article, article:nth-of-type(even) { display: block; }
+    .second { display: none; }
+  }
+</style>

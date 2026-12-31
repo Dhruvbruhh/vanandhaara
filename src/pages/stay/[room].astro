@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro'
+import Photo from '../../components/Photo.astro'
+import Carousel from '../../components/Carousel.astro'
+import { list, one, rooms as getRooms } from '../../lib/content'
+export async function getStaticPaths() {
+  const rooms = (await getRooms()).filter((r) => r.photos.length)
+  return rooms.map((room, i) => ({ params: { room: room.id }, props: { room, next: rooms[(i + 1) % rooms.length]! } }))
+}
+const { room, next } = Astro.props
+const [basics, pricing, booking] = await Promise.all([list('roomBasics'), one('pricing'), one('booking')])
+const lead = room.photos[0]
+---
+<Page title={`${room.name} room`} description={`${room.line}. ${pricing.lines[0]!.label} ${pricing.lines[0]!.value}, breakfast included.`} image={lead} theme="morning">
+  <article data-theme="morning">
+    <div class="wrap top">
+      <h1>{room.name}</h1>
+      <p class="lede">{room.line}.</p>
+    </div>
+    {room.photos.length > 1
+      ? <Carousel photos={room.photos.map((p) => p.id)} label={`Photos of the ${room.name} room`} name={`room-${room.id}`} />
+      : <Photo id={lead!.id} sizes="100vw" eager class="lead" name={`room-${room.id}`} />}
+    <div class="wrap body">
+      <div class="stack">{room.text.map((t) => <p class="lede">{t}</p>)}</div>
+      <div>
+        <ul>{basics.map((b) => <li>{b.text}</li>)}</ul>
+        <p class="price">{pricing.lines[0]!.label} {pricing.lines[0]!.value}</p>
+        <a class="button" href={`/enquire?room=${encodeURIComponent(room.name)}`}>Ask for the {room.name} room</a>
+        <p class="soft">{booking.promise}</p>
+      </div>
+    </div>
+    <p class="wrap next"><a href={`/stay/${next.id}`}>Next room: {next.name}</a></p>
+  </article>
+</Page>
+<style>
+  .top { padding-block: clamp(2rem, 5vw, 4.5rem) var(--s3); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem var(--s4); }
+  article :global(.lead) { width: 100%; height: clamp(18rem, 56vw, 48rem); object-fit: cover; }
+  .body { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s4) var(--s5); padding-block: var(--s5); }
+  .body li { padding-block: .55rem .7rem; border-top: 1px solid var(--line); }
+  .body .lede { color: var(--fg); }
+  .price { font: 400 var(--step-2)/1.15 var(--font); margin-block: var(--s3) var(--s2); }
+  .soft { color: var(--soft); margin-top: var(--s2); }
+  .next { padding-block: var(--s4) var(--s5); max-width: 100rem; font: 400 var(--step-3)/1.1 var(--font); }
+  @media (max-width: 48rem) { .body { grid-template-columns: 1fr; } }
+</style>

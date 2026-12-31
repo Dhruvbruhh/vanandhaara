@@ -1,0 +1,28 @@
+[
+  {
+    "id": "google",
+    "order": 1,
+    "site": "Google",
+    "score": 4.4,
+    "outOf": 5,
+    "count": 367,
+    "checked": "2026-12-30",
+    "url": "https://www.google.com/maps/search/?api=1&query=Vanandhaara%20Coorg",
+    "facts": [
+      "rating-google"
+    ]
+  },
+  {
+    "id": "tripadvisor",
+    "order": 2,
+    "site": "Tripadvisor",
+    "score": 4.7,
+    "outOf": 5,
+    "count": 27,
+    "checked": "2026-12-30",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "facts": [
+      "rating-tripadvisor"
+    ]
+  }
+]

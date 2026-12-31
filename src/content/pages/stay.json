@@ -1,0 +1,40 @@
+{
+  "title": "Rooms and rates",
+  "description": "{rooms} rooms with private balconies and bathrooms. From {rate} a night for two adults, breakfast included. Up to 4 people in a room.",
+  "image": "cardamom-room",
+  "sections": [
+    {
+      "type": "heading",
+      "theme": "morning",
+      "title": "Rooms built from brick, stone and tile",
+      "text": [
+        "Every room has a private balcony, a private bathroom and sleeps up to four people with extra beds."
+      ]
+    },
+    {
+      "type": "roomList",
+      "theme": "morning"
+    },
+    {
+      "type": "rates",
+      "theme": "ochre",
+      "ridge": true,
+      "title": "What a night costs",
+      "anchor": "rates"
+    },
+    {
+      "type": "amenities",
+      "theme": "morning",
+      "title": "Around the house"
+    },
+    {
+      "type": "faqs",
+      "theme": "morning",
+      "title": "Before you ask",
+      "topics": [
+        "rooms",
+        "booking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "order": 6,
+  "name": "Sixth room",
+  "line": "Name, photos and description to come from the owner",
+  "text": [
+    "The house has six rooms, but the current website names and shows only five."
+  ],
+  "photos": [],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ],
+  "toConfirm": "Name, photos and description of the sixth room."
+}

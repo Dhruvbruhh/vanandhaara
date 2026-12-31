@@ -1,0 +1,5 @@
+---
+import { prototype } from '../lib/content'
+const { note } = Astro.props
+---
+{prototype && note && <span class="confirm">Owner to confirm: {note}</span>}

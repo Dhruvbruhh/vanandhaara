@@ -1,0 +1,54 @@
+---
+/** The shadcn/ui carousel is a shell around Embla. This is the same engine without React, so the photos stay in the page itself. */
+import Photo from './Photo.astro'
+interface Props { photos: string[]; label: string; name?: string }
+const { photos, label, name } = Astro.props
+---
+<section class="carousel" aria-roledescription="carousel" aria-label={label} data-carousel>
+  <div class="view" data-view tabindex="0" role="group" aria-label={`${label}, scroll sideways`}>
+    <ul>{photos.map((id, i) => <li><Photo id={id} sizes="(max-width: 48rem) 88vw, 72vw" eager={i === 0} name={i === 0 ? name : undefined} /></li>)}</ul>
+  </div>
+  <div class="wrap controls" hidden>
+    <button class="button quiet" data-prev>Previous photo</button>
+    <button class="button quiet" data-next>Next photo</button>
+    <p data-count aria-live="polite"></p>
+  </div>
+</section>
+<style>
+  .view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .view:focus-visible { outline-offset: -4px; }
+  .on .view { overflow: hidden; scroll-snap-type: none; cursor: grab; } .on .view:active { cursor: grabbing; }
+  ul { display: flex; gap: .6rem; padding-inline: max(var(--gutter), (100vw - 100rem) / 2 + var(--gutter)); width: max-content; }
+  .on ul { width: auto; touch-action: pan-y pinch-zoom; }
+  li { flex: 0 0 min(88vw, 72rem); scroll-snap-align: center; }
+  li :global(img) { width: 100%; height: clamp(17rem, 48vw, 44rem); object-fit: cover; user-select: none; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: var(--s2); }
+  .controls[hidden] { display: none; }
+  .controls button:disabled { opacity: .45; cursor: default; }
+  .controls p { margin-left: auto; color: var(--soft); }
+  @media (min-width: 48rem) { li { flex-basis: min(72vw, 72rem); } }
+</style>
+<script>
+  import EmblaCarousel from 'embla-carousel'
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const get = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!
+    const view = get('[data-view]'), prev = get<HTMLButtonElement>('[data-prev]'), next = get<HTMLButtonElement>('[data-next]')
+    root.classList.add('on')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const embla = EmblaCarousel(view, { container: view.querySelector('ul')!, align: 'center', containScroll: false })
+    const paint = () => {
+      prev.disabled = !embla.canScrollPrev(); next.disabled = !embla.canScrollNext()
+      get('[data-count]').textContent = `Photo ${embla.selectedScrollSnap() + 1} of ${embla.slideNodes().length}`
+    }
+    embla.on('select', paint).on('reInit', paint)
+    prev.addEventListener('click', () => embla.scrollPrev(still)); next.addEventListener('click', () => embla.scrollNext(still))
+    view.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') embla.scrollPrev(still)
+      else if (e.key === 'ArrowRight') embla.scrollNext(still)
+      else return
+      e.preventDefault()
+    })
+    get('.controls').hidden = false
+    paint()
+  }
+</script>

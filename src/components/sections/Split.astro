@@ -1,0 +1,23 @@
+---
+import Clip from '../Clip.astro'
+import type { SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'split'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+---
+<div class:list={['split', s.side]}>
+  <div class="words stack">
+    <H>{s.title}</H>
+    {s.text.map((t) => <p>{t}</p>)}
+    {s.link && <a class="button" href={s.link.href}>{s.link.label}</a>}
+  </div>
+  <Clip id={s.media.id} sizes="(max-width: 48rem) 100vw, 58vw" class="pic" />
+</div>
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .words { padding: var(--s5) var(--gutter); max-width: 40rem; justify-self: center; }
+  .button { margin-top: var(--s3) !important; }
+  .split :global(.pic) { width: 100%; height: 100%; min-height: clamp(22rem, 48vw, 46rem); }
+  .left { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .left .words { order: 2; }
+  @media (max-width: 48rem) { .split { grid-template-columns: minmax(0, 1fr); } .words { order: 0 !important; padding-bottom: var(--s4); justify-self: start; } .split :global(.pic) { min-height: 0; height: 75vw; } }
+</style>

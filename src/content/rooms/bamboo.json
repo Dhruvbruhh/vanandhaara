@@ -1,0 +1,20 @@
+{
+  "order": 2,
+  "name": "Bamboo",
+  "line": "Balcony at tree height, bamboo in the bathroom",
+  "text": [
+    "Exposed brick, a red floor and a bed that faces the balcony. Outside, two chairs sit level with the branches, with hills behind them.",
+    "The bathroom mirror is framed in bamboo above a dark stone counter."
+  ],
+  "photos": [
+    "bamboo-room",
+    "bamboo-balcony",
+    "bamboo-room-tray",
+    "bamboo-bathroom"
+  ],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ]
+}

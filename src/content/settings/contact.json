@@ -1,0 +1,41 @@
+{
+  "phone": "+919901928080",
+  "phoneLabel": "+91 99019 28080",
+  "whatsapp": "919901928080",
+  "email": "vanandhaara.enquiry@gmail.com",
+  "address": {
+    "locality": "Kutta",
+    "region": "Karnataka",
+    "country": "India",
+    "countryCode": "IN"
+  },
+  "geo": {
+    "lat": 11.98965,
+    "lng": 76.0318769
+  },
+  "mapQuery": "Vanandhaara Coorg",
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/vanandhaara/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/VanandhaaraNagaraholeCoorg/"
+    },
+    {
+      "label": "Tripadvisor",
+      "href": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html"
+    }
+  ],
+  "facts": [
+    "phone",
+    "whatsapp",
+    "email",
+    "address",
+    "map-pin",
+    "facebook",
+    "instagram"
+  ],
+  "toConfirm": "Full postal address and directions for the last stretch of road."
+}

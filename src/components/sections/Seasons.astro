@@ -1,0 +1,26 @@
+---
+import Clip from '../Clip.astro'
+import type { SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'seasons'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+---
+<div class="wrap band">
+  <div class="intro"><H>{s.title}</H>{s.text.map((t) => <p class="lede">{t}</p>)}</div>
+  <ol>{s.frames.map((f) => (
+    <li><Clip id={f.media.id} sizes="(max-width: 48rem) 100vw, 45vw" class="pic" /><h3>{f.title}</h3>{f.text && <p>{f.text}</p>}</li>
+  ))}</ol>
+</div>
+<style>
+  .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s3) var(--s4); align-items: end; margin-bottom: var(--s4); }
+  ol { display: grid; grid-template-columns: 5fr 7fr 5fr; gap: var(--s3); align-items: start; list-style: none; padding: 0; }
+  li:nth-child(1) { margin-top: clamp(3rem, 9vw, 9rem); }
+  li:nth-child(3) { margin-top: clamp(1.5rem, 4vw, 4rem); }
+  li :global(.pic) { aspect-ratio: 4 / 5; }
+  h3 { margin: 1rem 0 .3rem; }
+  li p { color: var(--soft); }
+  @media (max-width: 48rem) {
+    .intro, ol { grid-template-columns: minmax(0, 1fr); }
+    li:nth-child(n) { margin-top: 0; }
+    li:nth-child(odd) { width: 82%; } li:nth-child(3) { justify-self: end; }
+  }
+</style>

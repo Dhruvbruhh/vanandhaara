@@ -1,0 +1,70 @@
+[
+  {
+    "id": "pool",
+    "order": 1,
+    "name": "Infinity pool",
+    "detail": "Outdoors, lit after dark",
+    "facts": [
+      "pool"
+    ]
+  },
+  {
+    "id": "wifi",
+    "order": 2,
+    "name": "Free Wi-Fi",
+    "facts": [
+      "amenities"
+    ]
+  },
+  {
+    "id": "chef",
+    "order": 3,
+    "name": "In-house chef",
+    "detail": "Vegetarian and non-vegetarian",
+    "facts": [
+      "food"
+    ]
+  },
+  {
+    "id": "fire",
+    "order": 4,
+    "name": "Camp fire and garden",
+    "facts": [
+      "common-spaces"
+    ]
+  },
+  {
+    "id": "living",
+    "order": 5,
+    "name": "Shared living and dining rooms",
+    "detail": "Open to the view",
+    "facts": [
+      "common-spaces"
+    ]
+  },
+  {
+    "id": "tv",
+    "order": 6,
+    "name": "Satellite TV",
+    "detail": "In the top-end room and the shared living area",
+    "facts": [
+      "amenities"
+    ]
+  },
+  {
+    "id": "lock",
+    "order": 7,
+    "name": "Cupboard with a lock",
+    "facts": [
+      "amenities"
+    ]
+  },
+  {
+    "id": "tea",
+    "order": 8,
+    "name": "Tea and coffee sachets",
+    "facts": [
+      "amenities"
+    ]
+  }
+]

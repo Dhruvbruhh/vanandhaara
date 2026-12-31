@@ -1,0 +1,54 @@
+---
+import { list, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'distances'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const near = (await list('activities')).filter((a) => a.place === 'nearby' && a.minutes)
+const stops = [...new Set(near.map((a) => a.minutes!))].sort((a, b) => a - b).map((minutes) => ({ minutes, places: near.filter((a) => a.minutes === minutes) }))
+const end = Math.max(...stops.map((x) => x.minutes)) * 1.2
+---
+<div class="wrap band">
+  {s.title && <H>{s.title}</H>}
+  {s.text.map((t) => <p class="lede">{t}</p>)}
+  <ol data-road style={`--end:${end}`}>
+    {stops.map((x, i) => (
+      <li style={`--at:${x.minutes};--gap:${x.minutes - (stops[i - 1]?.minutes ?? 0)}`} class:list={{ up: i % 2 === 1 }}>
+        <strong>{x.minutes} <span>min</span></strong>
+        <ul>{x.places.map((p) => <li>{p.name}{p.km && <span class="km"> {p.km} km</span>}{p.seasonal && <span class="km"> in season</span>}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .lede { margin-top: var(--s2); }
+  ol { position: relative; height: 32rem; margin-top: var(--s3); }
+  ol::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 2px solid var(--fg); transform: scaleX(var(--go, 1)); transform-origin: 0 50%; }
+  ol > li { position: absolute; left: calc(var(--at) / var(--end) * 100%); top: 50%; width: 13.5rem; padding: 1rem 0 0 1rem; border-left: 2px solid var(--fg); min-height: 10rem; }
+  ol > .up { top: auto; bottom: 50%; padding: 0 0 1rem 1rem; }
+  strong { display: block; font: 400 var(--step-4)/.9 var(--font); letter-spacing: -.03em; margin-bottom: .75rem; }
+  strong span { font-size: .36em; letter-spacing: 0; }
+  ul li { line-height: 1.3; margin-bottom: .45rem; }
+  .km { color: var(--soft); white-space: nowrap; }
+  @media (max-width: 72rem) {
+    ol { height: auto; }
+    ol::before { inset: 0 auto 0 0; border: 0; border-left: 2px solid var(--fg); transform: scaleY(var(--go, 1)); transform-origin: 50% 0; }
+    ol > li, ol > .up { position: relative; left: 0; inset-block: auto; width: auto; min-height: 0; border: 0; padding: calc(var(--gap) * .22rem) 0 0 1.4rem; }
+    ol > li::before { content: ''; position: absolute; left: 0; top: calc(var(--gap) * .22rem + 1.35rem); width: .9rem; border-top: 2px solid var(--fg); }
+  }
+</style>
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+  // The road is drawn as you scroll, and each stop appears when the road reaches it.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    for (const road of document.querySelectorAll<HTMLElement>('[data-road]')) {
+      const end = Number(road.style.getPropertyValue('--end'))
+      const drive = gsap.timeline({ scrollTrigger: { trigger: road, start: 'top 85%', end: 'bottom 80%', scrub: .6 } })
+      drive.fromTo(road, { '--go': 0 }, { '--go': 1, duration: 1, ease: 'none' }, 0)
+      for (const stop of road.querySelectorAll<HTMLElement>(':scope > li')) {
+        const at = Number(stop.style.getPropertyValue('--at')) / end
+        drive.fromTo(stop, { clipPath: stop.classList.contains('up') ? 'inset(100% -20% 0 0)' : 'inset(0 -20% 100% 0)' }, { clipPath: 'inset(0% -20% 0% 0)', duration: .16, ease: 'power2.out' }, at * .98)
+      }
+    }
+  })
+</script>

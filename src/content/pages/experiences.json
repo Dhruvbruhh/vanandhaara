@@ -1,0 +1,73 @@
+{
+  "title": "Things to do",
+  "description": "Safari in Nagarahole, Irpu Falls, rafting and trekking within 20 minutes. Swim, walk the coffee estate or watch birds without leaving the house.",
+  "image": "house-hammock",
+  "sections": [
+    {
+      "type": "heading",
+      "theme": "day",
+      "title": "Go out early, come back to the pool",
+      "text": [
+        "The house is 3 km from the Nagarahole safari point. Falls, trails and the river are within 20 minutes."
+      ]
+    },
+    {
+      "type": "distances",
+      "theme": "day"
+    },
+    {
+      "type": "activities",
+      "theme": "morning",
+      "ridge": true,
+      "title": "Out for the day",
+      "place": "nearby"
+    },
+    {
+      "type": "split",
+      "theme": "night",
+      "title": "Elephants, if you are lucky",
+      "text": [
+        "The house filmed this mother and calf crossing the road in the Nagarahole reserve, and posted it in March 2024.",
+        "Nobody can promise a sighting. Your hosts can help you plan the drive."
+      ],
+      "media": "clip-elephants",
+      "side": "right"
+    },
+    {
+      "type": "activities",
+      "theme": "morning",
+      "title": "Without leaving the house",
+      "place": "house"
+    },
+    {
+      "type": "split",
+      "theme": "day",
+      "title": "Or sit down and watch the clouds",
+      "text": [
+        "The hosts posted this view and wrote that all you need is a hot cup of coffee."
+      ],
+      "media": "clip-clouds",
+      "side": "left"
+    },
+    {
+      "type": "split",
+      "theme": "ochre",
+      "title": "Cooked in the house",
+      "text": [
+        "The in-house chef cooks breakfast, lunch, evening snacks and dinner, vegetarian and non-vegetarian. The dining room opens to the view.",
+        "Guests often praise the food in their reviews."
+      ],
+      "media": "dining",
+      "side": "right"
+    },
+    {
+      "type": "faqs",
+      "theme": "morning",
+      "title": "Planning your days",
+      "topics": [
+        "nearby",
+        "food"
+      ]
+    }
+  ]
+}

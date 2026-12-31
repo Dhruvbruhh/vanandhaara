@@ -1,0 +1,25 @@
+---
+import { contact as getContact, one, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'contact'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const [c, nav, booking] = await Promise.all([getContact(), one('navigation'), one('booking')])
+---
+<div class="wrap contact">
+  <div class="stack"><H>{s.title}</H>{s.text.map((t) => <p class="lede">{t}</p>)}</div>
+  <dl>
+    <div><dt>Call</dt><dd><a href={`tel:${c.phone}`}>{c.phoneLabel}</a></dd></div>
+    <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">Start a chat</a></dd></div>
+    <div><dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>
+  </dl>
+  <div class="ask"><p>Asking for dates? The enquiry form gives the house everything it needs in one message.</p><a class="button" href={nav.action.href}>{nav.action.label}</a><p class="soft">{booking.promise}</p></div>
+</div>
+<style>
+  .contact { padding-block: clamp(2.5rem, 7vw, 6rem) var(--s6); }
+  dl { margin-block: var(--s4); }
+  dl > div { display: grid; grid-template-columns: minmax(6rem, 1fr) 4fr; align-items: baseline; padding-block: .8rem 1.1rem; border-top: 1px solid var(--line); }
+  dt { color: var(--soft); }
+  dd { font: 400 clamp(1.45rem, .8rem + 2.9vw, 3.6rem)/1.1 var(--font); letter-spacing: -.012em; }
+  dd a { text-decoration: none; } dd a:hover { text-decoration: underline; }
+  .ask .button { margin-block: var(--s2); } .soft { color: var(--soft); }
+  @media (max-width: 40rem) { dl > div { grid-template-columns: minmax(0, 1fr); } dd { overflow-wrap: anywhere; } }
+</style>

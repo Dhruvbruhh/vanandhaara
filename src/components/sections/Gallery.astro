@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets'
+import Photo from '../Photo.astro'
+import { list, photos as getPhotos, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'gallery'> }
+const groups = await list('gallery')
+const order = groups.flatMap((g) => g.categories)
+const shown = (await getPhotos()).filter((p) => order.includes(p.category))
+const large = await Promise.all(shown.map((p) => getImage({ src: p.file!, width: Math.min(p.file!.width, 2000), format: 'webp', quality: 76 })))
+---
+<div class="wrap" data-gallery>
+  <div class="filters" role="group" aria-label="Show photos of">
+    <button aria-pressed="true" data-show="">Everything</button>
+    {groups.map((g) => <button aria-pressed="false" data-show={g.categories.join(' ')}>{g.label}</button>)}
+  </div>
+  <ul>{shown.map((p, i) => (
+    <li data-category={p.category} style={`--r:${p.file!.width / p.file!.height}`}>
+      <button data-full={large[i]!.src} aria-label={`Open photo: ${p.alt}`}><Photo id={p.id} sizes="(max-width: 48rem) 92vw, 36vw" widths={[480, 800, 1200]} /></button>
+    </li>
+  ))}</ul>
+  <dialog aria-label="Photo" data-theme="night">
+    <img alt="" /><p></p>
+    <div><button class="button quiet" data-step="-1">Previous</button><button class="button quiet" data-step="1">Next</button><button class="button" data-close>Close</button></div>
+  </dialog>
+</div>
+<style>
+  .wrap { padding-bottom: var(--s6); }
+  .filters { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-bottom: var(--s3); }
+  .filters button { background: none; border: 0; padding: .55rem 0; font-size: var(--step-1); color: var(--soft); }
+  .filters [aria-pressed='true'] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .35em; }
+  ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+  ul::after { content: ''; flex: 1e4; }
+  li { flex: calc(var(--r) * 100) 1 calc(var(--r) * 19rem); }
+  li button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  li :global(img) { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+  dialog { border: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 1.2rem; }
+  dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: .8rem; justify-items: center; }
+  dialog img { max-width: 100%; height: 100%; object-fit: contain; }
+  dialog p { text-align: center; } dialog div { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+</style>
+<script>
+  for (const root of document.querySelectorAll('[data-gallery]')) {
+    const items = [...root.querySelectorAll<HTMLElement>('li')], dialog = root.querySelector('dialog')!, filters = [...root.querySelectorAll<HTMLElement>('[data-show]')]
+    const big = dialog.querySelector('img')!, words = dialog.querySelector('p')!
+    let at = 0
+    const visible = () => items.filter((i) => !i.hidden)
+    const show = (n: number) => {
+      const set = visible(); at = (n + set.length) % set.length
+      const thumb = set[at]!.querySelector('img')!
+      big.src = set[at]!.querySelector('button')!.dataset.full!; big.alt = thumb.alt; words.textContent = thumb.alt
+    }
+    filters.forEach((f) => f.addEventListener('click', () => {
+      const want = f.dataset.show!.split(' ')
+      items.forEach((i) => { i.hidden = Boolean(f.dataset.show) && !want.includes(i.dataset.category!) })
+      filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)))
+    }))
+    items.forEach((i) => i.querySelector('button')!.addEventListener('click', () => { show(visible().indexOf(i)); dialog.showModal() }))
+    dialog.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))))
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close())
+    dialog.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1) })
+  }
+</script>

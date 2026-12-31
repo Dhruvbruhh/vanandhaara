@@ -1,0 +1,579 @@
+[
+  {
+    "id": "name",
+    "topic": "brand",
+    "value": "Vanandhaara",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "type",
+    "topic": "brand",
+    "value": "Eco-sustainable villa and luxury homestay in Kutta, South Coorg",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "name-origin",
+    "topic": "brand",
+    "value": "Named after the Nagarahole forest and tiger reserve nearby, the wildlife around it and the surrounding coffee plantation",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "hosts",
+    "topic": "brand",
+    "value": "Hosts are Bopanna and Nirala",
+    "url": "https://vanandhaara.com/reviews/",
+    "pageTitle": "Reviews - Vanandhaara Coorg Homestay and Jungle resort",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by reviewers",
+    "note": "The thank-you page also signs off as \"Bopanna, your host\"."
+  },
+  {
+    "id": "rooms-count",
+    "topic": "rooms",
+    "value": "6 rooms, each with a private bathroom and a private balcony",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "room-names",
+    "topic": "rooms",
+    "value": "Bamboo, Black pepper, Cardamom, Sunset, Wild cherry",
+    "url": "https://vanandhaara.com/photo-gallery/",
+    "pageTitle": "Photos - Vanandhaara Coorg Homestay and Jungle resort.",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "inferred from photo titles",
+    "note": "Only five room names appear. The sixth room has no name, photo or description on the site."
+  },
+  {
+    "id": "room-occupancy",
+    "topic": "rooms",
+    "value": "Up to 3 adults and 1 child under 12, or 2 adults and 2 children under 12, with extra beds",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "house-capacity",
+    "topic": "rooms",
+    "value": "A maximum of 21 guests across the whole villa",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property",
+    "note": "6 rooms x 4 people is 24, so the whole-house limit of 21 is the binding one."
+  },
+  {
+    "id": "room-linen",
+    "topic": "rooms",
+    "value": "Clean linen, towels, blankets and new bathing soap for every guest",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "amenities",
+    "topic": "facilities",
+    "value": "Satellite TV in the top-end room and common living area; cupboard with lock; service in common areas; cross ventilation; free Wi-Fi; coffee and tea sachets",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "pool",
+    "topic": "facilities",
+    "value": "Outdoor infinity swimming pool",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "common-spaces",
+    "topic": "facilities",
+    "value": "Common living and dining areas with outdoor views, camp fire and garden spaces",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "rate-from",
+    "topic": "pricing",
+    "value": "From INR 6500 per couple (2 adults) per room per night",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "rate-includes-breakfast",
+    "topic": "pricing",
+    "value": "Breakfast is included",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "rate-includes-tea",
+    "topic": "pricing",
+    "value": "Evening tea and snack are included",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "conflict",
+    "note": "The amenities block says breakfast and evening tea/snack are included. The price list says only breakfast. Owner to confirm."
+  },
+  {
+    "id": "rate-peak",
+    "topic": "pricing",
+    "value": "Rates are higher in April, May and October to January",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "meal-price",
+    "topic": "pricing",
+    "value": "Lunch or dinner buffet: INR 600 vegetarian, INR 700 non-vegetarian, per head",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "Written as \"600/700 per head for veg/non-veg\". Another line on the page calls the cost only \"nominal\"."
+  },
+  {
+    "id": "child-under-5",
+    "topic": "pricing",
+    "value": "Children under 5 stay free in their parents' room",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "child-5-12",
+    "topic": "pricing",
+    "value": "Children aged 5 to 12 are charged half, with an additional bed",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "conflict",
+    "note": "The price list calls this a \"nominal charge\". The FAQ says half."
+  },
+  {
+    "id": "third-adult",
+    "topic": "pricing",
+    "value": "A third adult is charged extra and gets an additional single bed",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "whole-villa",
+    "topic": "pricing",
+    "value": "Groups booking all 6 rooms get an attractive price and exclusive use of the villa and all amenities",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property",
+    "note": "No figure is published."
+  },
+  {
+    "id": "food",
+    "topic": "dining",
+    "value": "In-house chef. Breakfast, lunch, evening tea, coffee and snack, and dinner, with vegetarian and non-vegetarian options",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "alcohol",
+    "topic": "policy",
+    "value": "Guests may bring their own alcohol and must follow the house rules: no misbehaviour, shouting or loud music",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "direct-only",
+    "topic": "booking",
+    "value": "Only direct reservations. No online payments possible",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "sold-out",
+    "topic": "booking",
+    "value": "\"Dates sold-out: December 25-1 Jan 16,17\"",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "Read here as 25 December 2026 to 1 January 2027, and 16 and 17 January 2027. The banner is ambiguous. Owner to confirm."
+  },
+  {
+    "id": "safari-point",
+    "topic": "nearby",
+    "value": "Nagarahole Tiger Reserve safari point: 3 km, 5 to 7 minutes by car",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "tholpetty",
+    "topic": "nearby",
+    "value": "Tholpetty wildlife sanctuary and safari point, Kerala: 15 minutes",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "irpu",
+    "topic": "nearby",
+    "value": "Irpu Falls: 10 km, 15 minutes",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "trekking",
+    "topic": "nearby",
+    "value": "Trek starting point: 15 minutes. Treks are external and can be organised",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "rafting",
+    "topic": "nearby",
+    "value": "River rafting, seasonal: 20 km, 20 minutes",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "temples",
+    "topic": "nearby",
+    "value": "Thirunelli temple and Mrithyunjaya temple: 30 minutes",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "dubare",
+    "topic": "nearby",
+    "value": "Dubare elephant camp",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "No distance is given."
+  },
+  {
+    "id": "madikeri",
+    "topic": "nearby",
+    "value": "Madikeri is \"just a short drive\"",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "low",
+    "status": "conflict",
+    "note": "The property's own article says north to south Coorg can take 2 hours or more. Not repeated on the new site."
+  },
+  {
+    "id": "north-south",
+    "topic": "nearby",
+    "value": "Travel between north and south Coorg can take 2 hours or more. A stay of 2 to 3 nights is advised",
+    "url": "https://vanandhaara.com/2021/01/25/coorg-homestays-all-you-need-to-know/",
+    "pageTitle": "Coorg Homestays - All You Need To Know",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "safari-price",
+    "topic": "nearby",
+    "value": "Jeep or canter safari INR 2242 per head online, INR 2400 if the house books offline. Forest department bus INR 450 per head",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "Third-party charges that change. Owner to confirm the current figures."
+  },
+  {
+    "id": "activities-house",
+    "topic": "activities",
+    "value": "Pool, badminton, short cricket, bird-watching, coffee estate walk, coffee picking (seasonal), board games, fish feeding, carrom",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "kodava-food",
+    "topic": "dining",
+    "value": "Kodava dishes named in the property's article: pandi curry, bamboo shoot, mango curry, thambuttu, paaputtu, kadambuttu, noolputtu, payasam",
+    "url": "https://vanandhaara.com/2021/01/25/coorg-homestays-all-you-need-to-know/",
+    "pageTitle": "Coorg Homestays - All You Need To Know",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "The article is about Coorg homestays in general, not this kitchen's menu."
+  },
+  {
+    "id": "plastic",
+    "topic": "policy",
+    "value": "Travellers are asked not to carry plastic items and not to litter",
+    "url": "https://vanandhaara.com/2021/01/25/coorg-homestays-all-you-need-to-know/",
+    "pageTitle": "Coorg Homestays - All You Need To Know",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property",
+    "note": "Said of Coorg homestays in general."
+  },
+  {
+    "id": "email",
+    "topic": "contact",
+    "value": "vanandhaara.enquiry@gmail.com",
+    "url": "https://vanandhaara.com/contact-us/",
+    "pageTitle": "Contact Us - Vanandhaara Coorg Homestay and Resort",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "phone",
+    "topic": "contact",
+    "value": "+91 9901928080",
+    "url": "https://vanandhaara.com/contact-us/",
+    "pageTitle": "Contact Us - Vanandhaara Coorg Homestay and Resort",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "whatsapp",
+    "topic": "contact",
+    "value": "919901928080",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "read from the page's WhatsApp button settings"
+  },
+  {
+    "id": "facebook",
+    "topic": "contact",
+    "value": "https://www.facebook.com/VanandhaaraNagaraholeCoorg/",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "instagram",
+    "topic": "contact",
+    "value": "https://www.instagram.com/vanandhaara/",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "map-pin",
+    "topic": "location",
+    "value": "11.98965, 76.0318769",
+    "url": "https://www.google.com/maps?q=vanandhaara",
+    "pageTitle": "Vanandhaara Coorg - Google Maps",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "seen on Google Maps"
+  },
+  {
+    "id": "address",
+    "topic": "location",
+    "value": "Kutta, South Coorg (Kodagu), Karnataka",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property",
+    "note": "No street address is published on the site."
+  },
+  {
+    "id": "rating-claim",
+    "topic": "reviews",
+    "value": "\"Rated 5.0 on Tripadvisor\"",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "low",
+    "status": "conflict",
+    "note": "Tripadvisor showed 4.7 from 27 reviews on 30 December 2026. The claim is not repeated."
+  },
+  {
+    "id": "rating-tripadvisor",
+    "topic": "reviews",
+    "value": "4.7 of 5 from 27 reviews, #5 of 11 B&Bs in Kutta",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "pageTitle": "VANANDHAARA - COORG (Kutta) - B&B Reviews & Photos - Tripadvisor",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "seen on Tripadvisor"
+  },
+  {
+    "id": "rating-google",
+    "topic": "reviews",
+    "value": "4.4 of 5 from 367 reviews",
+    "url": "https://www.google.com/maps?q=vanandhaara",
+    "pageTitle": "Vanandhaara Coorg - Google Maps",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "seen on Google Maps"
+  },
+  {
+    "id": "rating-airbnb",
+    "topic": "reviews",
+    "value": "4.82 of 5 from 72 reviews",
+    "url": "https://th.airbnb.com/rooms/37898787",
+    "pageTitle": "Vanandhaara Coorg, Airbnb (read in search results only)",
+    "extracted": "2026-12-30",
+    "confidence": "low",
+    "status": "not checked on the page itself",
+    "note": "Read in a search result summary only. Not used on the site."
+  },
+  {
+    "id": "hill-view",
+    "topic": "location",
+    "value": "The Brahmagiri ranges are a few minutes away, and a guest review praises the view of the Brahmagiri hill",
+    "url": "https://vanandhaara.com/",
+    "pageTitle": "Homestay In Coorg | Best Jungle Homestay - Vanandhaara",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "stated by the property and a reviewer",
+    "note": "The property states nearness. The view itself is from a guest review."
+  },
+  {
+    "id": "coffee-ripe",
+    "topic": "social",
+    "value": "Ripe coffee cherries on the branch, posted 5 January 2023",
+    "url": "https://www.instagram.com/p/CnEN2CjLijb/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "medium",
+    "status": "seen in the property's post"
+  },
+  {
+    "id": "coffee-harvest",
+    "topic": "social",
+    "value": "\"Gorgeous time of the year - Coffee harvesting season\", posted 27 January 2026",
+    "url": "https://www.instagram.com/reel/DUAG53Lkg9r/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "coffee-flowering",
+    "topic": "social",
+    "value": "\"Beautiful time of the year to visit - Coffee Flowering\", posted 6 March 2026; blossom also photographed in a post of 19 March 2022",
+    "url": "https://www.instagram.com/reel/DVhckW1kw07/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "elephants",
+    "topic": "social",
+    "value": "\"Mother and baby Elephant stroll across the Nagarahole Tiger reserve forest road on a summer afternoon\", posted 2 March 2024",
+    "url": "https://www.instagram.com/reel/C3_x90jrdhm/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "dogs",
+    "topic": "social",
+    "value": "\"The hearts of Vanandhaara - our pets\", over a photo of three dogs on the terrace",
+    "url": "https://www.instagram.com/p/C_cL0wiosFh/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  },
+  {
+    "id": "cloud-view",
+    "topic": "social",
+    "value": "\"Watching the clouds move\", filmed over the hills, posted 2 August 2019",
+    "url": "https://www.instagram.com/reel/B0pakergjBg/",
+    "pageTitle": "Vanandhaara on Instagram",
+    "extracted": "2026-12-30",
+    "confidence": "high",
+    "status": "stated by the property"
+  }
+]

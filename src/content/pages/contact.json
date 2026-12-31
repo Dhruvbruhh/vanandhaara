@@ -1,0 +1,21 @@
+{
+  "title": "Contact",
+  "description": "Call, WhatsApp or email Vanandhaara in Kutta, South Coorg.",
+  "image": "house-evening",
+  "sections": [
+    {
+      "type": "contact",
+      "theme": "dusk",
+      "title": "Talk to the house directly",
+      "text": [
+        "There is no booking desk in between. Bopanna, your host, replies to enquiries."
+      ]
+    },
+    {
+      "type": "faqs",
+      "theme": "morning",
+      "ridge": true,
+      "title": "Quick answers"
+    }
+  ]
+}

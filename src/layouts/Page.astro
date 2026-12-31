@@ -1,0 +1,53 @@
+---
+import '../styles/global.css'
+import { getImage } from 'astro:assets'
+import display from '../assets/fonts/gambarino.woff2?url'
+import text from '../assets/fonts/satoshi.woff2?url'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { contact as getContact, one, photo, prototype } from '../lib/content'
+interface Props { title: string; description: string; image?: { id: string } | undefined; theme: string; home?: boolean }
+const { title, description, image, theme, home = false } = Astro.props
+const [seo, brand, contact, pricing] = await Promise.all([one('seo'), one('brand'), getContact(), one('pricing')])
+const share = await photo(image ?? seo.image)
+const card = await getImage({ src: share.file, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/'), Astro.site)
+const full = `${title} | ${seo.titleSuffix}`
+const lodging = {
+  '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: brand.name, description: seo.description, url: new URL('/', Astro.site).href,
+  image: new URL(card.src, Astro.site).href, telephone: contact.phone, email: contact.email, currenciesAccepted: pricing.currency,
+  address: { '@type': 'PostalAddress', addressLocality: contact.address.locality, addressRegion: contact.address.region, addressCountry: contact.address.countryCode },
+  geo: { '@type': 'GeoCoordinates', latitude: contact.geo.lat, longitude: contact.geo.lng }, sameAs: contact.social.map((s) => s.href)
+}
+---
+<!doctype html>
+<html lang={seo.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {prototype && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#2f2c49" />
+    {[display, text].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(card.src, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={share.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {home && !prototype && <script is:inline type="application/ld+json" set:html={JSON.stringify(lodging).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <Header theme={theme} />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "order": 4,
+  "name": "Black pepper",
+  "line": "Brick and ochre under a high roof",
+  "text": [
+    "Two materials make this room: brick behind the bed and ochre block beside it, both rising to a tiled roof.",
+    "A door by the bed opens to the balcony."
+  ],
+  "photos": [
+    "black-pepper-room",
+    "black-pepper-balcony"
+  ],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ]
+}

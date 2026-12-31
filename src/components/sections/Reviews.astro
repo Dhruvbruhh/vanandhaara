@@ -1,0 +1,27 @@
+---
+import { list, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'reviews'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const [all, ratings] = await Promise.all([list('testimonials'), list('ratings')])
+const items = s.only ? s.only.map((r) => all.find((t) => t.id === r.id)).filter((t) => t !== undefined) : all
+const day = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d))
+---
+<div class="wrap band">
+  <H>{s.title}</H>
+  <ul class="quotes">{items.map((t) => (
+    <li><figure><blockquote><p>“{t.quote}”</p></blockquote><figcaption>{t.name} on {t.linked ? <a href={t.url} target="_blank" rel="noopener">{t.source}</a> : t.source}{t.date && `, ${t.date}`}</figcaption></figure></li>
+  ))}</ul>
+  <ul class="scores">{ratings.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.site}: {r.score} of {r.outOf} from {r.count} reviews</a> <span>on {day(r.checked)}</span></li>)}</ul>
+</div>
+<style>
+  .quotes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4) var(--s3); margin-top: var(--s4); }
+  .quotes li { grid-column: span 5; }
+  .quotes li:nth-child(odd) { grid-column: 7 / span 6; }
+  .quotes li:first-child { grid-column: 1 / -1; }
+  blockquote p { font: 400 var(--step-2)/1.22 var(--font); max-width: none; }
+  li:first-child blockquote p { font-size: var(--step-3); line-height: 1.08; letter-spacing: -.012em; max-width: 21em; text-indent: -.4em; }
+  figcaption { margin-top: .8rem; color: var(--soft); }
+  .scores { margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .3rem 2.5rem; }
+  .scores span { color: var(--soft); }
+  @media (max-width: 48rem) { .quotes { grid-template-columns: minmax(0, 1fr); } .quotes li:nth-child(n) { grid-column: 1 / -1; } }
+</style>

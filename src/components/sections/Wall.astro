@@ -1,0 +1,23 @@
+---
+import { getImage } from 'astro:assets'
+import Wall from '../Wall.tsx'
+import { list, photos as getPhotos, type SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'wall'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const order = (await list('gallery')).flatMap((g) => g.categories)
+const shown = (await getPhotos()).filter((p) => order.includes(p.category))
+const photos = await Promise.all(shown.map(async (p) => (await getImage({ src: p.file!, width: 520, height: 356, fit: 'cover', format: 'webp', quality: 68 })).src))
+---
+<div class="wall">
+  <Wall client:idle photos={photos} />
+  <div class="wrap title"><H>{s.title}</H></div>
+</div>
+<style>
+  .wall { position: relative; height: clamp(34rem, 92svh, 58rem); margin-top: -5.6rem; overflow: clip; display: grid; align-items: end; }
+  .wall :global(.wall-view) { position: absolute; inset: 0; }
+  .wall :global(.wall-stop) { position: absolute; right: var(--gutter); bottom: calc(clamp(2.6rem, 7.6vw, 8rem) + 1rem); z-index: 2; background: var(--bg); }
+  .title { position: relative; z-index: 1; width: 100%; padding-block: 7rem calc(clamp(2.6rem, 7.6vw, 8rem) + 1rem); background: linear-gradient(transparent, rgb(16 28 49 / .78) 50%); pointer-events: none; }
+  .title :is(h1, h2) { max-width: 9em; }
+  @media (prefers-reduced-motion: reduce) { .wall :global(.wall-stop) { display: none; } }
+  @media (max-width: 48rem) { .title { padding-bottom: calc(var(--s5) + 4.5rem); } .wall :global(.wall-stop) { right: auto; left: var(--gutter); } }
+</style>

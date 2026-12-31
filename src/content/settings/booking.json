@@ -1,0 +1,28 @@
+{
+  "rooms": 6,
+  "maxGuests": 21,
+  "maxAdultsPerRoom": 3,
+  "maxPeoplePerRoom": 4,
+  "childUnder": 12,
+  "timeZone": "Asia/Kolkata",
+  "maxNights": 30,
+  "soldOut": [
+    {
+      "from": "2026-12-25",
+      "to": "2027-01-01"
+    },
+    {
+      "from": "2027-01-16",
+      "to": "2027-01-17"
+    }
+  ],
+  "promise": "This is a request, not a confirmed booking. The house replies with availability and a price, and nothing is paid here.",
+  "facts": [
+    "rooms-count",
+    "house-capacity",
+    "room-occupancy",
+    "direct-only",
+    "sold-out"
+  ],
+  "toConfirm": "Sold-out dates are read from the banner \"December 25-1 Jan 16,17\"."
+}

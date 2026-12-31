@@ -1,0 +1,13 @@
+---
+import Photo from '../Photo.astro'
+import type { SectionOf } from '../../lib/content'
+interface Props { section: SectionOf<'photo'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+---
+{s.title && <div class="wrap words"><H>{s.title}</H><div>{s.text.map((t) => <p class="lede">{t}</p>)}</div></div>}
+<Photo id={s.media.id} sizes="100vw" class="photo-band" />
+<style>
+  .words { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s3) var(--s4); align-items: end; padding-block: var(--s5) var(--s4); }
+  :global(.photo-band) { width: 100%; height: clamp(20rem, 62vw, 56rem); object-fit: cover; }
+  @media (max-width: 48rem) { .words { grid-template-columns: 1fr; } }
+</style>

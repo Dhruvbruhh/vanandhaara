@@ -1,0 +1,125 @@
+[
+  {
+    "id": "kavita",
+    "order": 1,
+    "quote": "The view of the Brahmagiri hill is beautiful and the sunset view is mesmerising.",
+    "name": "Kavita27",
+    "source": "Tripadvisor",
+    "date": "January 2020",
+    "url": "https://vanandhaara.com/reviews/"
+  },
+  {
+    "id": "sheethal",
+    "order": 2,
+    "quote": "The staff and the owner were wonderful. They even made some baby food for my lil one on request.",
+    "name": "Sheethal G",
+    "source": "Tripadvisor",
+    "date": "January 2020",
+    "url": "https://vanandhaara.com/reviews/"
+  },
+  {
+    "id": "vartika",
+    "order": 3,
+    "quote": "The best part of this stay was the home cooked meal prepared by the extremely talented chef which can be availed at a very nominal cost.",
+    "name": "Vartika",
+    "source": "Airbnb",
+    "date": "September 2020",
+    "url": "https://vanandhaara.com/reviews/"
+  },
+  {
+    "id": "priya",
+    "order": 4,
+    "quote": "We had an amazing stay & the view from the sunset balcony is just beyond words.",
+    "name": "Priya",
+    "source": "Airbnb",
+    "date": "November 2020",
+    "url": "https://vanandhaara.com/reviews/"
+  },
+  {
+    "id": "karthik",
+    "order": 5,
+    "quote": "The views are stunning and the friendly staff ensured I had an authentic local experience.",
+    "name": "Karthik Raju",
+    "source": "Google",
+    "date": "February 2020",
+    "url": "https://vanandhaara.com/reviews/"
+  },
+  {
+    "id": "dinesh",
+    "order": 6,
+    "quote": "I had a great time interacting with the owner and other guests.",
+    "name": "Dinesh Shetty",
+    "source": "Tripadvisor",
+    "url": "https://vanandhaara.com/"
+  },
+  {
+    "id": "sivasankar",
+    "order": 7,
+    "quote": "Nice view of the mountain ranges from the terrace view room.",
+    "name": "Sivasankar",
+    "source": "Tripadvisor",
+    "date": "May 2026",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "linked": true
+  },
+  {
+    "id": "manish",
+    "order": 8,
+    "quote": "Meals were wholesome and fresh, no preservatives or frozen curries.",
+    "name": "Manish G",
+    "source": "Tripadvisor",
+    "date": "September 2022",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "linked": true
+  },
+  {
+    "id": "biplob",
+    "order": 9,
+    "quote": "Rooms are big & clean, foods served were awesome.",
+    "name": "BIPLOB KANTI R",
+    "source": "Tripadvisor",
+    "date": "November 2022",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "linked": true
+  },
+  {
+    "id": "thirumal",
+    "order": 10,
+    "quote": "Not to miss their filter coffee.",
+    "name": "Thirumal Prasad Patil",
+    "source": "Tripadvisor",
+    "date": "April 2022",
+    "url": "https://www.tripadvisor.in/Hotel_Review-g1639623-d18717697-Reviews-Vanandhaara_Coorg-Kutta_Kodagu_Coorg_Karnataka.html",
+    "linked": true
+  },
+  {
+    "id": "jadhav",
+    "order": 11,
+    "quote": "The rooms were spotless, cozy, and had everything I needed for a comfortable stay.",
+    "name": "Sandeep Jadhav",
+    "source": "Google",
+    "date": "December 2026",
+    "url": "https://www.google.com/maps/search/?api=1&query=Vanandhaara%20Coorg",
+    "linked": true
+  },
+  {
+    "id": "vinay",
+    "order": 12,
+    "quote": "Some really nice local cuisine was served to us.",
+    "name": "D Vinay",
+    "source": "Google",
+    "date": "July 2026",
+    "url": "https://www.google.com/maps/search/?api=1&query=Vanandhaara%20Coorg",
+    "linked": true
+  },
+  {
+    "id": "suraj",
+    "order": 13,
+    "quote": "Had a great time with family at this homestay.",
+    "name": "Suraj L N Swamy",
+    "source": "Google",
+    "date": "December 2026",
+    "url": "https://www.google.com/maps/search/?api=1&query=Vanandhaara%20Coorg",
+    "linked": true
+  }
+]

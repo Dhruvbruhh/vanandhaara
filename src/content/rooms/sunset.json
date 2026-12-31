@@ -1,0 +1,19 @@
+{
+  "order": 1,
+  "name": "Sunset",
+  "line": "A wide window that looks straight at the hills",
+  "text": [
+    "The front wall is almost all window, and the hills sit in the middle of it. There are chairs beside the glass and a second window along the side.",
+    "The ceiling is timber and one wall is painted ochre. The balcony outside catches the low sun."
+  ],
+  "photos": [
+    "sunset-room",
+    "sunset-room-side",
+    "sunset-balcony"
+  ],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ]
+}

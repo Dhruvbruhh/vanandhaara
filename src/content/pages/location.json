@@ -1,0 +1,37 @@
+{
+  "title": "Getting here",
+  "description": "Vanandhaara is in Kutta, South Coorg, Karnataka, 3 km from the Nagarahole safari point. Map and driving times.",
+  "image": "window-view",
+  "sections": [
+    {
+      "type": "heading",
+      "theme": "day",
+      "title": "The southern edge of Coorg, beside the forest",
+      "text": [
+        "Kutta is close to the Kerala border. The hosts suggest coming by car, with or without a driver."
+      ]
+    },
+    {
+      "type": "map",
+      "media": "window-view",
+      "theme": "day"
+    },
+    {
+      "type": "distances",
+      "theme": "morning",
+      "ridge": true,
+      "title": "How far things are",
+      "text": [
+        "Driving times from the house, as given by the hosts."
+      ]
+    },
+    {
+      "type": "faqs",
+      "theme": "morning",
+      "title": "Planning the trip",
+      "topics": [
+        "nearby"
+      ]
+    }
+  ]
+}

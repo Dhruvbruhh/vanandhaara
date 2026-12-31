@@ -1,0 +1,18 @@
+{
+  "order": 3,
+  "name": "Cardamom",
+  "line": "Sun across the bed, stone around the window",
+  "text": [
+    "Tall windows on one side let the sun reach the bed. The wall around the far window is dark, rough stone, and the rest is brick.",
+    "The balcony is tucked under the tiled roof, level with the trees."
+  ],
+  "photos": [
+    "cardamom-room",
+    "cardamom-balcony"
+  ],
+  "facts": [
+    "room-names",
+    "room-occupancy",
+    "rooms-count"
+  ]
+}

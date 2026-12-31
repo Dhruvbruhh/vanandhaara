@@ -1,0 +1,114 @@
+{
+  "title": "Coffee estate homestay near Nagarahole",
+  "description": "{rooms} rooms on a coffee estate in Kutta, South Coorg. Infinity pool, hill views and home cooking, 3 km from the Nagarahole safari point. Rooms from {rate} a night.",
+  "image": "terrace",
+  "sections": [
+    {
+      "type": "hero",
+      "theme": "dusk",
+      "title": "Six rooms on a coffee estate, facing the Brahmagiri hills",
+      "text": [
+        "Kutta, South Coorg. Rooms for two from {rate} a night with breakfast."
+      ],
+      "media": "terrace",
+      "dateBar": true
+    },
+    {
+      "type": "evening",
+      "theme": "night",
+      "ridge": true,
+      "frames": [
+        {
+          "media": "pool-sunset",
+          "title": "After dark, the pool stays lit",
+          "text": "It sits at the edge of the trees."
+        },
+        {
+          "media": "drying-yard",
+          "title": "The evening moves outside",
+          "text": "There are garden chairs and a camp fire."
+        },
+        {
+          "media": "house-evening",
+          "title": "Dinner is cooked in the house",
+          "text": "The chef makes vegetarian and non-vegetarian dishes."
+        }
+      ]
+    },
+    {
+      "type": "roomIndex",
+      "theme": "morning",
+      "ridge": true,
+      "title": "Wake up at tree height",
+      "text": [
+        "Every room has its own balcony and bathroom. Four are named after plants."
+      ]
+    },
+    {
+      "type": "rates",
+      "theme": "ochre",
+      "title": "What a night costs"
+    },
+    {
+      "type": "distances",
+      "theme": "day",
+      "ridge": true,
+      "title": "The safari point in five minutes, the temples in thirty",
+      "text": [
+        "Driving times from the house, as given by the hosts."
+      ]
+    },
+    {
+      "type": "seasons",
+      "theme": "day",
+      "title": "The coffee tells you the month",
+      "text": [
+        "There is coffee all around the house, so what you see depends on when you come."
+      ],
+      "frames": [
+        {
+          "media": "coffee-cherries",
+          "title": "Cherries ripen",
+          "text": "Red on the branch in early January."
+        },
+        {
+          "media": "clip-harvest",
+          "title": "The harvest comes in",
+          "text": "The house posted this in January. In season, you can pick some yourself."
+        },
+        {
+          "media": "coffee-blossom",
+          "title": "The bushes flower",
+          "text": "White blossom in March, which the hosts call a beautiful time to visit."
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "theme": "morning",
+      "title": "What guests wrote",
+      "only": [
+        "kavita",
+        "jadhav",
+        "vinay",
+        "manish",
+        "thirumal"
+      ]
+    },
+    {
+      "type": "split",
+      "theme": "night",
+      "ridge": true,
+      "title": "Take the whole villa",
+      "text": [
+        "All {rooms} rooms together sleep up to {guests} people, with the pool, the dining room and the garden to yourselves. Ask the house for a group price."
+      ],
+      "media": "dining",
+      "side": "right",
+      "link": {
+        "label": "Ask about the whole villa",
+        "href": "/enquire?villa=1"
+      }
+    }
+  ]
+}

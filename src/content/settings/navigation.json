@@ -1,0 +1,58 @@
+{
+  "main": [
+    {
+      "label": "Rooms",
+      "href": "/stay"
+    },
+    {
+      "label": "Things to do",
+      "href": "/experiences"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Getting here",
+      "href": "/location"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "action": {
+    "label": "Send an enquiry",
+    "href": "/enquire"
+  },
+  "footer": [
+    {
+      "label": "Rooms and rates",
+      "href": "/stay"
+    },
+    {
+      "label": "Things to do",
+      "href": "/experiences"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "About the house",
+      "href": "/about"
+    },
+    {
+      "label": "Getting here",
+      "href": "/location"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ]
+}

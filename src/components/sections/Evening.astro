@@ -1,0 +1,67 @@
+---
+import { getImage } from 'astro:assets'
+import Photo from '../Photo.astro'
+import Ripple from '../vendor/RippleDistortion'
+import { photo } from '../../lib/content'
+import type { SectionOf } from '../../lib/content'
+import { cut } from '../../lib/crest'
+interface Props { section: SectionOf<'evening'>; level: 'h1' | 'h2' }
+const { section: s, level: H } = Astro.props
+const frames = await Promise.all(s.frames.map(async (f) => {
+  const p = await photo(f.media)
+  return { ...f, p, water: p.water && (await getImage({ src: p.file, width: 1800, format: 'webp', quality: 76 })).src }
+}))
+// Each next photo is cut along the hill line and climbs from below, so evening comes up from behind the hills.
+---
+<div class="evening" data-evening style={`--n:${s.frames.length}`}>
+  <div class="stage">
+    {frames.map((f, i) => {
+      const T = i ? 'h3' : H
+      return (
+        <figure style={`--cut:${cut}`}>
+          <Photo id={f.media.id} sizes="100vw" class="scene" />
+          {f.water && (
+            <div class="water" aria-hidden="true" style={`--ratio:${f.p.file.width / f.p.file.height};--water:polygon(${f.p.water})`}>
+              <Ripple client:media="(hover: hover) and (prefers-reduced-motion: no-preference)" src={f.water} grayscale={false} tintAmount={0} strength={0.05} swirl={0.6} brushSize={110} rings={5} fade={2.4} glint={0.25} quality="high" />
+            </div>
+          )}
+          <figcaption><div class="wrap"><T>{f.title}</T>{f.text && <p class="lede">{f.text}</p>}</div></figcaption>
+        </figure>
+      )
+    })}
+  </div>
+</div>
+<style>
+  figure { position: relative; }
+  figure :global(.scene) { width: 100%; height: clamp(20rem, 62vw, 56rem); object-fit: cover; }
+  figcaption { padding-block: var(--s3) var(--s4); }
+  figure:last-child figcaption { padding-bottom: calc(clamp(2.6rem, 7.6vw, 8rem) + var(--s3)); }
+  figcaption :is(h1, h2, h3) { font-size: var(--step-3); line-height: 1; margin-bottom: .6rem; }
+  .live { height: calc(var(--n) * 100svh); }
+  .live .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .live figure { position: absolute; inset: 0; }
+  .live figure + figure { --rise: 100%; clip-path: var(--cut); }
+  .live figure :global(picture), .live figure :global(.scene) { display: block; height: 100%; }
+  /* Laid exactly over the cropped photo, then cut to the water. */
+  .water { display: none; }
+  .live figure { container-type: size; }
+  .live .water { display: block; position: absolute; left: 50%; top: 60%; width: max(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); transform: translate(-50%, -60%); clip-path: var(--water); }
+  .water :global(astro-island) { display: block; height: 100%; }
+  .live figure figcaption { position: absolute; inset: auto 0 0; padding-block: clamp(7rem, 24vh, 14rem) calc(clamp(2.6rem, 7.6vw, 8rem) + 1.8rem); background: linear-gradient(transparent, rgb(16 28 49 / .62) 45%, rgb(16 28 49 / .92)); }
+</style>
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+  gsap.registerPlugin(ScrollTrigger)
+  // Without this script, or with reduced motion, the photos simply follow one another.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const roots = [...document.querySelectorAll<HTMLElement>('[data-evening]')]
+    for (const root of roots) {
+      root.classList.add('live')
+      const story = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true } })
+      root.querySelectorAll('figure + figure').forEach((f) => story.fromTo(f, { '--rise': '100%' }, { '--rise': '-10%', duration: .75 }, '+=.25'))
+      story.to({}, { duration: .15 })
+    }
+    return () => roots.forEach((r) => r.classList.remove('live'))
+  })
+</script>

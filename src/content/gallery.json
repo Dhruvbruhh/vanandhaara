@@ -1,0 +1,35 @@
+[
+  {
+    "id": "rooms",
+    "order": 1,
+    "label": "Rooms",
+    "categories": [
+      "rooms"
+    ]
+  },
+  {
+    "id": "pool",
+    "order": 2,
+    "label": "Pool",
+    "categories": [
+      "pool"
+    ]
+  },
+  {
+    "id": "house",
+    "order": 3,
+    "label": "House and estate",
+    "categories": [
+      "house",
+      "estate"
+    ]
+  },
+  {
+    "id": "views",
+    "order": 4,
+    "label": "Views",
+    "categories": [
+      "views"
+    ]
+  }
+]

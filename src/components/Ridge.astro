@@ -1,0 +1,17 @@
+---
+// Joins two sections in the colour of the next one.
+import { crest } from '../lib/crest'
+const far = '0 60 120 44 240 52 380 30 520 24 640 40 760 20 900 34 1040 12 1180 26 1300 40 1440 30'
+---
+<svg class="ridge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="far" points={`0 111 ${far} 1440 111`} />
+  <polygon points={`0 111 ${crest} 1440 111`} />
+</svg>
+<style>
+  .ridge { position: absolute; inset: auto 0 100%; width: 100%; height: clamp(2.6rem, 7.6vw, 8rem); fill: var(--bg); overflow: hidden; pointer-events: none; z-index: 1; margin-bottom: -1px; }
+  .far { opacity: .45; }
+  @supports (animation-timeline: view()) {
+    .far { animation: drift linear both; animation-timeline: var(--none, view()); }
+    @keyframes drift { from { transform: translateY(45%); } to { transform: translateY(-12%); } }
+  }
+</style>
