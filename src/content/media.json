@@ -504,5 +504,214 @@
     "published": true,
     "focus": "50% 45%",
     "clip": "/clips/harvest.mp4"
+  },
+  {
+    "id": "safari-elephant",
+    "file": "../assets/photos/safari-elephant.jpg",
+    "category": "library",
+    "alt": "An elephant in a forest pool, throwing water over itself with its trunk",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Elephant_in_Nagarhole_National_Park.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Elephant_in_Nagarhole_National_Park.jpg",
+    "sourceTitle": "Elephant in Nagarhole National Park.jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "taken": "Nagarahole National Park",
+    "credit": "Dhruvaraj S",
+    "published": true,
+    "focus": "40% 60%"
+  },
+  {
+    "id": "irpu-falls",
+    "file": "../assets/photos/irpu-falls.jpg",
+    "category": "library",
+    "alt": "Irpu Falls in full flow, coming down over rocks between dark trees",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Irupu_Falls_2.JPG",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Irupu_Falls_2.JPG",
+    "sourceTitle": "Irupu Falls 2.JPG",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "taken": "Irpu Falls",
+    "credit": "Rameshng",
+    "published": true,
+    "focus": "30% 60%"
+  },
+  {
+    "id": "tholpetty-elephants",
+    "file": "../assets/photos/tholpetty-elephants.jpg",
+    "category": "library",
+    "alt": "A mother elephant and her calf crossing a clearing beside a red forest track",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Elephant_Crossing_2.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Elephant_Crossing_2.jpg",
+    "sourceTitle": "Elephant Crossing 2.jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "taken": "Tholpetty range",
+    "credit": "Raghavan G",
+    "published": true,
+    "focus": "60% 60%"
+  },
+  {
+    "id": "coorg-hills",
+    "file": "../assets/photos/coorg-hills.jpg",
+    "category": "library",
+    "alt": "Green rounded hills with patches of forest and low cloud",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg",
+    "sourceTitle": "Tadiandamol Trek 25Aug Pic 3 View From Top.jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "taken": "Tadiandamol, elsewhere in Coorg",
+    "credit": "Navi guy",
+    "published": true,
+    "focus": "50% 65%"
+  },
+  {
+    "id": "rafting",
+    "file": "../assets/photos/rafting.jpg",
+    "category": "library",
+    "alt": "Two people in a blue raft going through white water between boulders",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Whitewater_rafting_in_Coorg%2C_India.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Whitewater_rafting_in_Coorg,_India.jpg",
+    "sourceTitle": "Whitewater rafting in Coorg, India.jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "taken": "Near Kutta",
+    "credit": "Philip Larson",
+    "published": true,
+    "focus": "55% 60%"
+  },
+  {
+    "id": "thirunelli-temple",
+    "file": "../assets/photos/thirunelli-temple.jpg",
+    "category": "library",
+    "alt": "Thirunelli temple, with a tiled roof on stone pillars and visitors in the yard",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Thirunelli_Temple.JPG",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Thirunelli_Temple.JPG",
+    "sourceTitle": "Thirunelli Temple.JPG",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "taken": "Thirunelli temple",
+    "credit": "RajeshUnuppally",
+    "published": true,
+    "focus": "45% 80%"
+  },
+  {
+    "id": "dubare-elephant",
+    "file": "../assets/photos/dubare-elephant.jpg",
+    "category": "library",
+    "alt": "An elephant with its keeper on its back, walking through the camp",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Dubare_elephant_camp_%282%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Dubare_elephant_camp_(2).jpg",
+    "sourceTitle": "Dubare elephant camp (2).jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "taken": "Dubare elephant camp",
+    "credit": "Vinayaraj",
+    "published": true,
+    "focus": "65% 60%"
+  },
+  {
+    "id": "malabar-parakeet",
+    "file": "../assets/photos/malabar-parakeet.jpg",
+    "category": "library",
+    "alt": "A blue and grey Malabar parakeet with a red beak, landing on a branch",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Male_Malabar_parakeet_%2851759241394%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Male_Malabar_parakeet_(51759241394).jpg",
+    "sourceTitle": "Male Malabar parakeet (51759241394).jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "taken": "A Malabar parakeet in Kerala, not at the house",
+    "credit": "Kandukuru Nagarjun",
+    "published": true,
+    "focus": "55% 50%"
+  },
+  {
+    "id": "badminton",
+    "file": "../assets/photos/badminton.jpg",
+    "category": "library",
+    "alt": "Two badminton rackets and a shuttlecock lying in sunlit grass",
+    "sourceUrl": "https://c.pxhere.com/photos/a7/5a/babington_game_lounge_active_holidays_adopt_a_garden_summer_dart_lawn_garden-609444.jpg",
+    "sourcePage": "https://pxhere.com/en/photo/609444",
+    "sourceTitle": "Badminton rackets in grass",
+    "quality": "medium: 1200 px wide",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "taken": "Library photo, not the house",
+    "credit": "PxHere",
+    "published": true,
+    "focus": "60% 60%"
+  },
+  {
+    "id": "carrom",
+    "file": "../assets/photos/carrom.jpg",
+    "category": "library",
+    "alt": "A carrom board with the pieces set out for the first strike",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Carromboard.JPG",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carromboard.JPG",
+    "sourceTitle": "Carromboard.JPG",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "taken": "Library photo, not the house",
+    "credit": "Akasher",
+    "published": true,
+    "focus": "50% 45%"
+  },
+  {
+    "id": "pond-fish",
+    "file": "../assets/photos/pond-fish.jpg",
+    "category": "library",
+    "alt": "Orange, white and yellow carp crowding together in dark water",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_swirl_of_Koi._%2852321534965%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:A_swirl_of_Koi._(52321534965).jpg",
+    "sourceTitle": "A swirl of Koi. (52321534965).jpg",
+    "quality": "high",
+    "rights": "free to use under its licence",
+    "licence": {
+      "name": "public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "taken": "Library photo, not the house",
+    "credit": "Bernard Spragg",
+    "published": true,
+    "focus": "50% 50%"
   }
 ]

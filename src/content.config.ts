@@ -69,12 +69,16 @@ export const collections = {
     schema: ({ image }) => z.object({
       file: image().optional(), category: z.string(), alt: z.string(), focus: z.string(), published: z.boolean(),
       sourceUrl: z.url(), sourcePage: z.url(), sourceTitle: z.string(), quality: z.string(), rights: z.string(), credit: z.string(),
+      // Set on free library photos. The licence asks for the credit to be shown next to the photo.
+      licence: z.object({ name: z.string(), url: z.url() }).optional(),
+      // Where a library photo was taken, so nobody takes it for the house.
+      taken: z.string().optional(),
       // The part of the photo that stands before the sky, as a see-through picture of the same shape.
       front: image().optional(),
       clip: z.string().regex(/^\/clips\/[\w-]+\.mp4$/).optional(),
       // Outline of the water in the photo, in percent, for the ripple.
       water: z.string().optional()
-    }).refine((m) => !m.published || m.file, 'A published photo needs a file')
+    }).refine((m) => !m.published || m.file, 'A published photo needs a file').refine((m) => !m.licence || m.taken, 'A library photo must say where it was taken')
   }),
   rooms: defineCollection({
     loader: glob({ pattern: '*.json', base: './src/content/rooms' }),
@@ -83,7 +87,7 @@ export const collections = {
   roomBasics: list('roomBasics', z.object({ text: z.string(), facts })),
   amenities: list('amenities', z.object({ name: z.string(), detail: z.string().optional(), facts })),
   activities: list('activities', z.object({
-    name: z.string(), place: z.enum(['house', 'nearby']), text: z.string().optional(), minutes: z.number().optional(), km: z.number().optional(), seasonal: z.boolean().default(false), facts, toConfirm
+    name: z.string(), place: z.enum(['house', 'nearby']), text: z.string().optional(), minutes: z.number().optional(), km: z.number().optional(), seasonal: z.boolean().default(false), media: reference('media'), facts, toConfirm
   })),
   faqs: list('faqs', z.object({ topic: z.string(), question: z.string(), answer: z.string(), facts, toConfirm })),
   testimonials: list('testimonials', z.object({ quote: z.string(), name: z.string(), source: z.string(), date: z.string().optional(), url: z.url(), linked: z.boolean().default(false) })),

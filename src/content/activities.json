@@ -10,7 +10,8 @@
     "facts": [
       "safari-point",
       "safari-price"
-    ]
+    ],
+    "media": "safari-elephant"
   },
   {
     "id": "irpu",
@@ -21,7 +22,8 @@
     "km": 10,
     "facts": [
       "irpu"
-    ]
+    ],
+    "media": "irpu-falls"
   },
   {
     "id": "tholpetty",
@@ -32,7 +34,8 @@
     "text": "Across the border in Kerala, with its own safari point.",
     "facts": [
       "tholpetty"
-    ]
+    ],
+    "media": "tholpetty-elephants"
   },
   {
     "id": "trek",
@@ -43,7 +46,8 @@
     "text": "Treks are run by others. The house can arrange one.",
     "facts": [
       "trekking"
-    ]
+    ],
+    "media": "coorg-hills"
   },
   {
     "id": "rafting",
@@ -55,7 +59,8 @@
     "seasonal": true,
     "facts": [
       "rafting"
-    ]
+    ],
+    "media": "rafting"
   },
   {
     "id": "temples",
@@ -65,7 +70,8 @@
     "minutes": 30,
     "facts": [
       "temples"
-    ]
+    ],
+    "media": "thirunelli-temple"
   },
   {
     "id": "dubare",
@@ -77,7 +83,8 @@
       "dubare",
       "north-south"
     ],
-    "toConfirm": "Driving time from the house."
+    "toConfirm": "Driving time from the house.",
+    "media": "dubare-elephant"
   },
   {
     "id": "swim",
@@ -87,7 +94,8 @@
     "text": "The infinity pool, by day or lit up after dark.",
     "facts": [
       "pool"
-    ]
+    ],
+    "media": "pool-sunset"
   },
   {
     "id": "estate",
@@ -97,7 +105,8 @@
     "text": "See how coffee and pepper grow. In season you can help pick.",
     "facts": [
       "activities-house"
-    ]
+    ],
+    "media": "coffee-plants"
   },
   {
     "id": "birds",
@@ -107,7 +116,8 @@
     "text": "Guests mention the birding in their reviews.",
     "facts": [
       "activities-house"
-    ]
+    ],
+    "media": "malabar-parakeet"
   },
   {
     "id": "games",
@@ -117,7 +127,8 @@
     "text": "There is open ground for children to run about.",
     "facts": [
       "activities-house"
-    ]
+    ],
+    "media": "badminton"
   },
   {
     "id": "indoors",
@@ -127,7 +138,8 @@
     "text": "For the rain, or the hour before dinner.",
     "facts": [
       "activities-house"
-    ]
+    ],
+    "media": "carrom"
   },
   {
     "id": "fish",
@@ -136,6 +148,7 @@
     "place": "house",
     "facts": [
       "activities-house"
-    ]
+    ],
+    "media": "pond-fish"
   }
 ]
